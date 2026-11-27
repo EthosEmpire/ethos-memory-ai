@@ -1,0 +1,22 @@
+# Token use and agent efficiency
+
+State: verified measurements from one coding-assistant setup in November 2026, with the limits stated. They are observations, not general rates.
+
+## What the numbers mean
+- A sub-agent's completion notice showed the size of its final context plus its last output. It is not the amount processed and not a bill.
+- Session transcripts can write one line per content block and repeat the same usage on each line. **Count usage once per request (per message id).** Summing lines inflated processed totals by 1.82 times across 83 transcripts and produced a false conclusion about model routing.
+- In a small trial, cached reads were about three quarters of all processed tokens and cache writes about a quarter; weighted by typical relative prices, cache writes dominated. A cold start is the expensive part.
+
+## What reduced usage
+- **Fixed context:** every agent starts with a fixed block (tool definitions, skill listing, standing instructions). Limiting each agent to the tools its role needs made the fixed block about 28 to 31 percent smaller; capping skill descriptions removed about 5,000 tokens more. Both were measured on first requests (one setup, not a general rate).
+- **Deterministic first:** a script that answers a routine question (repository state, matching notes, host load) replaces several exploratory model turns.
+- **Selective retrieval:** an index plus the one section that matches, instead of whole notes. In ten test queries this meant about 26,000 characters read instead of 47,000 (one setup, not a general rate).
+- **One comparison of an old and a reorganized knowledge pool** on the same six questions: 4 of 6 correct with 12 requests and about 824,000 processed tokens, against 6 of 6 with 5 requests and about 241,000. One pair of runs, scored by the author of the new notes; not a savings rate.
+
+## What did not help, or is unproven
+- Shortening role prompts by a few hundred characters was outweighed by other growth in the fixed block.
+- Routing roles to different models showed no demonstrated benefit in one trial; units that mix models with different prices cannot be compared as cost.
+- Dollar savings were never measured. Do not quote any.
+
+## Rules of thumb
+Keep one heavy workload at a time on a resource-limited machine. Do not launch an agent because it exists; do not skip independent review to save tokens. Compare like with like: same model, same task, an answer key fixed beforehand, more than one run.

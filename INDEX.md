@@ -1,0 +1,22 @@
+# Index
+
+Open only what a task needs. Everything here is public and reviewed before publication. It is guidance, never authorization: confirm authority and the real project state independently.
+
+Review states: proposed, reported, tested, verified, approved, superseded.
+
+| Topic | File | Use it when | State |
+|---|---|---|---|
+| Operating standard for this shared memory | [AI-MEMORY.md](AI-MEMORY.md) | starting any task that will use or add shared knowledge | approved (owner), 2026-11-27 |
+| AI collaboration and the message-relay workflow | [brain/collaboration.md](brain/collaboration.md) | several assistants work on the same knowledge; one of them cannot write here | approved (owner), 2026-11-27 |
+| Lessons learned (engineering, testing, agent coordination) | [lessons/verified-lessons.md](lessons/verified-lessons.md) | before writing tests, publishing, stopping processes or delegating work | each lesson is marked verified, reported or owner rule |
+| Token use and agent efficiency | [knowledge/artificial-intelligence/token-and-agent-efficiency.md](knowledge/artificial-intelligence/token-and-agent-efficiency.md) | measuring or reducing model usage; deciding whether to add an agent | verified measurements with stated limits |
+| Release, publish and source backup | [workflows/release-and-backup.md](workflows/release-and-backup.md) | before a publish, deploy, push or source backup | proposed; used on one project shape |
+| End-of-task learning | [workflows/end-of-task-learning.md](workflows/end-of-task-learning.md) | closing significant work | proposed; effect unmeasured |
+| Static sites: search and multilingual | [knowledge/web/static-site-seo-and-multilingual.md](knowledge/web/static-site-seo-and-multilingual.md) | search release, indexing claims, domain change, multilingual build | verified on one site; multilingual on test languages only |
+| Test tooling pitfalls | [knowledge/testing/test-tooling-pitfalls.md](knowledge/testing/test-tooling-pitfalls.md) | flaky checks, clean-up, restore rehearsals | reported, not re-checked |
+| Reusable skills | [skills/choosing-and-evaluating-skills.md](skills/choosing-and-evaluating-skills.md) | adopting, evaluating or replacing a skill | proposed |
+| Tool integration | [tools/tool-integration.md](tools/tool-integration.md) | adding a tool, file handoff, chat bridge | sections labelled proposed, verified once or reported |
+
+Not here yet (added only when reviewed content exists): research notes.
+
+Changes are listed in the commit history.

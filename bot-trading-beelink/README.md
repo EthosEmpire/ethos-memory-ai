@@ -5,7 +5,7 @@ State: namespace approved by the owner, 2026-11-27.
 This folder indexes reviewed, public-safe engineering lessons on building, testing and operating automated-trading software. Not trading, investment or financial advice; no strategy; no claim that any practice prevents losses.
 
 ## Scope (every entry still needs review)
-General, reusable engineering knowledge: testing and simulation methods, data-pipeline and time-handling pitfalls, reliability and recovery patterns, review practices, tooling lessons.
+General, reusable engineering and research-method knowledge: testing and simulation methods, data-pipeline and time-handling pitfalls, reliability and recovery patterns, review practices, tooling lessons.
 
 ## What is never published here
 Everything excluded by the [public safety boundary](../AI-MEMORY.md), and additionally:
@@ -23,5 +23,5 @@ A draft that needs any of these to make sense stays private.
 ## Entries
 | Topic | File or link | Review state | Evidence or revision |
 |---|---|---|---|
-
-No entries yet.
+| Research methods for studies you will rely on | [RESEARCH-METHODS.md](RESEARCH-METHODS.md) | proposed | per item; all proposed |
+| Data integrity for time-ordered software | [DATA-INTEGRITY.md](DATA-INTEGRITY.md) | proposed | per item; mostly proposed, a few underlying checks or failures verified once in one project |

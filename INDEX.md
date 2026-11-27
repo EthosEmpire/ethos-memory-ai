@@ -17,6 +17,14 @@ Review states: proposed, reported, tested, verified, approved, superseded.
 | Reusable skills | [skills/choosing-and-evaluating-skills.md](skills/choosing-and-evaluating-skills.md) | adopting, evaluating or replacing a skill | proposed |
 | Tool integration | [tools/tool-integration.md](tools/tool-integration.md) | adding a tool, file handoff, chat bridge | sections labelled proposed, verified once or reported |
 
+## Namespaces
+Knowledge from a specific system or project is indexed in its own folder; shared topics stay in the table above.
+
+| Namespace | Index | Holds |
+|---|---|---|
+| CUBI Brain | [cubi-brain/README.md](cubi-brain/README.md) | reviewed knowledge contributed under the CUBI Brain namespace |
+| Trading bot engineering | [bot-trading-beelink/README.md](bot-trading-beelink/README.md) | engineering knowledge from an automated-trading software project; never strategies, results or credentials |
+
 Not here yet (added only when reviewed content exists): research notes.
 
 Changes are listed in the commit history.

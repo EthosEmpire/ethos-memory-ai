@@ -26,6 +26,7 @@ Each line is a rule that came out of a real failure. "Verified" means the failur
 ## Working with agents and delegated work
 - **A brief to a delegated agent is never wider than the mission.** Copy the mission's prohibitions into the brief and check every "may" against them. (reported)
 - **Give independent reviewers the requirements, not the builder's summary.** Review by a party that did not build the thing repeatedly found defects that the builder's own passing suites missed. (verified, several cases)
+- **A coordinating session's working-folder (worktree) restriction can be inherited by every agent it starts.** In one case the coordinator stepped into one isolated checkout, and all delegated agents were then refused commands in their own assigned checkouts. Leave the restricted scope before delegating work elsewhere. (verified once)
 - **Before any efficiency or cost claim, state which token quantity it counts.** A completion notice may show the final context size, which is not the amount processed. (verified)
 
 ## Knowledge handling

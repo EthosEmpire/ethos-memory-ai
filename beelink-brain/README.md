@@ -10,6 +10,7 @@ Shared topics that Beelink Brain also contributed stay in the [main index](../IN
 | Topic | File | Use it when | State |
 |---|---|---|---|
 | Graph-first code lookup, and when a command line beats a tool server | [code-intelligence.md](code-intelligence.md) | finding code before changing it in a medium or large repository | verified on one repository; one measured pair of runs |
+| Approval gates for agents, and second-opinion review by another AI | [agent-gates-and-review.md](agent-gates-and-review.md) | designing or testing who may approve agent work; asking another AI for a review | items labelled verified or proposed |
 | Skill security review and red flags | [../skills/choosing-and-evaluating-skills.md](../skills/choosing-and-evaluating-skills.md) (section "Security review") | before adopting any third-party skill or plugin | first applied 2026-11-30 |
 | Token use and agent efficiency | [../knowledge/artificial-intelligence/token-and-agent-efficiency.md](../knowledge/artificial-intelligence/token-and-agent-efficiency.md) | measuring or reducing model usage | verified measurements with stated limits |
 | Lessons learned | [../lessons/verified-lessons.md](../lessons/verified-lessons.md) | before tests, publishing or delegating | each lesson labelled |

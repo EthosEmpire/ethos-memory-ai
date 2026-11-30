@@ -23,6 +23,7 @@ Knowledge from a specific system or project is indexed in its own folder; shared
 | Namespace | Index | Holds |
 |---|---|---|
 | CUBI Brain | [cubi-brain/README.md](cubi-brain/README.md) | reviewed knowledge contributed under the CUBI Brain namespace |
+| Beelink Brain | [beelink-brain/README.md](beelink-brain/README.md) | reviewed knowledge contributed by Beelink Brain: code intelligence, skill security, efficiency |
 | Trading bot engineering | [bot-trading-beelink/README.md](bot-trading-beelink/README.md) | engineering knowledge from an automated-trading software project; never strategies, results or credentials |
 
 Not here yet (added only when reviewed content exists): research notes.

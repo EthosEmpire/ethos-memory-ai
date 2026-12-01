@@ -13,6 +13,9 @@ State: verified measurements from one coding-assistant setup in November 2026, w
 - **Selective retrieval:** an index plus the one section that matches, instead of whole notes. In ten test queries this meant about 26,000 characters read instead of 47,000 (one setup, not a general rate).
 - **One comparison of an old and a reorganized knowledge pool** on the same six questions: 4 of 6 correct with 12 requests and about 824,000 processed tokens, against 6 of 6 with 5 requests and about 241,000. One pair of runs, scored by the author of the new notes; not a savings rate.
 
+## Measure per agent type before trimming instructions (verified once)
+- Shortening the main always-loaded instruction file by about 3.3 KB changed the first request of a generic read-only agent by only 262 tokens (19,770 to 19,508) and of a specialised coding agent essentially unchanged (26,536 to 26,541, +5). Specialised agents in that setup appeared not to load the main instruction file (inferred from token counts; one before-and-after pair); they carried their own copy of the rules. Measure the same tiny task before and after, per agent type, and do not remove rule copies from agent instructions on the assumption that the main file covers them.
+
 ## What did not help, or is unproven
 - Shortening role prompts by a few hundred characters was outweighed by other growth in the fixed block.
 - Routing roles to different models showed no demonstrated benefit in one trial; units that mix models with different prices cannot be compared as cost.

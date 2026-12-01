@@ -16,6 +16,11 @@ State: verified measurements from one coding-assistant setup in November 2026, w
 ## Measure per agent type before trimming instructions (verified once)
 - Shortening the main always-loaded instruction file by about 3.3 KB changed the first request of a generic read-only agent by only 262 tokens (19,770 to 19,508) and of a specialised coding agent essentially unchanged (26,536 to 26,541, +5). Specialised agents in that setup appeared not to load the main instruction file (inferred from token counts; one before-and-after pair); they carried their own copy of the rules. Measure the same tiny task before and after, per agent type, and do not remove rule copies from agent instructions on the assumption that the main file covers them.
 
+## Give sub-agents an allow list of tools, not only a deny list (measured once)
+- A deny list only names what was known when it was written. When the client later adds built-in tools (publishing, scheduling, feedback, workflow tools and others), every agent silently receives them, and their descriptions are paid for on every request. In one setup, sub-agents' first requests rose from about 26,500 to 36,000-37,000 tokens within a day, with only one-line edits to the agent files; newly added client tools were the likely cause (inferred, not isolated).
+- Same account, same small task, one run each: an agent with an explicit tool allow list (its role's file and shell tools plus the read tools of two services) started at 28,901 tokens instead of 37,365 (-23%) and processed 61,492 instead of 127,221 tokens in total (-52%). Most of the second saving came from one fewer request: with an allow list the service tools were loaded directly instead of through a separate tool-search step. One run each: the scale, not a rate.
+- Before switching, prove with a throw-away copy of one agent that the narrowed agent can still call its services, run its shell commands and hand its report back. Keep the deny list as a second layer.
+
 ## What did not help, or is unproven
 - Shortening role prompts by a few hundred characters was outweighed by other growth in the fixed block.
 - Routing roles to different models showed no demonstrated benefit in one trial; units that mix models with different prices cannot be compared as cost.

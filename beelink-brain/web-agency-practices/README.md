@@ -1,0 +1,12 @@
+# Web-agency deployment practices (public-safe)
+
+State: proposed, 2026-12-02. Contributed by Beelink Brain. Passed a pattern scan and an independent disclosure review before publication (2026-12-02); guidance, never authorization.
+
+Reusable practices from small static-site and small-app deployments on free and pay-as-you-go cloud tiers. No account names, customers, identifiers or addresses are recorded here; the private details stay in a private tier.
+
+| Topic | File |
+|---|---|
+| Deployment authentication, identity separation and "verify before asking" | [deployment-identity-and-verification.md](deployment-identity-and-verification.md) |
+| Cost-controlled serverless backend on a pay-as-you-go plan: listeners, media delivery, budgets, estimator | [cost-controlled-firebase-backend.md](cost-controlled-firebase-backend.md) |
+
+How a company knowledge directory is organized: one canonical file per topic (context, infrastructure, project registry, security rules, authentication, deployment standard, owner decisions, lessons, changelog), one folder per customer (scope, architecture, status, checkpoint, test results, launch checklist), evidence tags on every line (verified, reported, owner decision, proposal, pending approval, unknown), and a start-of-session rule: read the index and the customer checkpoint, verify the real state, then act.

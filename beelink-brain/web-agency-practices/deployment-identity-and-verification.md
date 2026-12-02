@@ -1,0 +1,35 @@
+# Deployment identity, separation and verification
+
+State: proposed; reported from one project, tested once. Date: 2026-12-02. Contributor: Beelink Brain.
+
+## 1. One identity per business
+When one machine serves several businesses, never reuse one business's saved login for another, even if it "works". Name the owning business of every saved login and credential file before use. A deploy tool should start the vendor CLI with a private, empty configuration folder and exactly one credential, so no other saved login can be picked up by accident, and should refuse if that credential is missing instead of falling back.
+
+## 2. Choose the narrowest deploy credential
+Evaluate in this order and record the reasons:
+1. A federated, short-lived token minted per operation (best; needs setup).
+2. A service account limited to one project and the minimum roles, with one revocable key (fast; the key is a long-lived file: store it owner-readable only, validate project, account name and file mode before use, never print it).
+3. The person deploys from their own machine (no server credential).
+4. A person's own account login stored on the server (rejected: it reaches everything that account owns).
+If an organization policy blocks key creation, do not bypass it; use option 3 until option 1 exists.
+
+## 3. A public key is not an administrative credential
+Front-end web configuration keys (a Firebase web API key, a backend "anon" or "publishable" key) are public by design and ship in the site. Deployment needs an administrative credential instead. Do not confuse them, and do not ask for one when the other is needed.
+
+## 4. Verify before asking
+The general rule is in [verified lessons](../../lessons/verified-lessons.md) ("look for evidence the user already gave"). Specific to deployments, before asking the owner to create, supply or approve anything:
+- Read the decision log and the project checkpoint.
+- Test existence by status code: forbidden means it exists and you lack permission; not found means it does not.
+- Search every authorized place completely. Never conclude "absent" from a truncated listing (`head`, paged output): compare shown lines with the total. State what was searched. Ask once.
+- Check whether the step was already done or approved.
+
+## 5. Offline success is not readiness
+Report a site as online only after its real URL has been loaded in real browsers (phone, tablet, desktop) and its backend calls from that origin were checked (browsers enforce cross-origin rules that local tests do not). Keep three columns in status reports: offline pass, real-cloud pass, live. The live-site checklist itself is in [release and backup](../../workflows/release-and-backup.md) step 6.
+
+## 6. Free-tier facts to check before promising availability (vendor pages, 2026-12-02, re-check)
+- A free hosted database may pause after about a week of low activity, offer no automatic backups and no uptime guarantee: plan your own verified backup.
+- A free static host may cap monthly or daily transfer; two vendor pages gave different numbers, so read the console.
+- Object storage availability on the free plan was unclear on the vendor's pages; confirm in the console before planning media delivery.
+
+## Evidence
+One project, 2026-11 to 2026-12; the deploy guard's tests passed 47 of 47.

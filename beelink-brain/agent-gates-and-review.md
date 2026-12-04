@@ -26,6 +26,14 @@ State: lessons from building and independently testing a deterministic approval 
 - An independent tester with their own fixtures found eight wrong approvals that the developer's passing suite missed: a caller-chosen clock, evidence read from anywhere, followed symbolic links, unbounded reads. (verified, one project)
 - Fail closed everywhere: an exception, a missing tool, an unreadable file or a timeout must never produce "allow". (proposed principle)
 
+## A read-only status page still needs real redaction (prototype on synthetic data, independently reviewed)
+- Scan every field the page can show, including metadata such as timestamps and source labels; a secret placed in a timestamp passed a value-only filter.
+- Scan the full text before shortening it, and withhold the whole field on a match; cutting first can split a token so the visible half no longer matches any pattern.
+- Cap field length before running regular expressions, so a huge field cannot stall the scan.
+- Copy the project's existing secret and confidential-term patterns rather than writing new ones, and test that the copies stay identical to the originals.
+- Render text through text nodes only and set a strict content policy; a future real snapshot will carry text written by others, such as commit or chat messages.
+- Synthetic demo data must not mirror a real system's open security items; build demo gates from invented examples and have a reviewer check that none match real ones.
+
 ## Second-opinion review by another AI (proposed)
 - Scan the change for credentials before sending private code to an outside model; refuse on a hit and print only the rule and file name.
 - Force read-only operation on every call (read-only sandbox, no interactive approval prompts, so it cannot ask for wider access), with an allowlisted environment, a size limit, a timeout, and a before/after fingerprint of the repository, including version-control configuration, hooks and references.

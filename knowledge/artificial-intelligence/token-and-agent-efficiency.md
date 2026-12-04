@@ -22,6 +22,12 @@ State: verified measurements from one coding-assistant setup in November 2026, w
 - A later check in a fresh session with a coding agent (more built-in tools: edit, write, background-task control) on the same tiny task: 38,657 -> 34,054 tokens on the first request (-12%) and -12% processed. Expect a smaller saving for agents that need more tools. One run each.
 - Before switching, prove with a throw-away copy of one agent that the narrowed agent can still call its services, run its shell commands and hand its report back. Keep the deny list as a second layer.
 
+## Where a reviewed multi-agent round spends its tokens (measured once, seven agents)
+- Counted once per request from the transcripts: 96 % of processed tokens were cache reads; fresh input was negligible; output was about 1 %. Adding up the agents' completion figures understated the work about fifty-fold, because those figures are final context sizes (see above).
+- Repair and re-check rounds used about 40 % of the input-equivalent units. Most of it came from resuming one developer whose context had grown to about half a million tokens: every repair request re-read that context.
+- Independent reviews were cheap for what they found: about 15 % of the units for three reviews that caught several high-severity deployment defects. Keep them.
+- What changed: send a repair round for an agent with a very large context to a fresh agent with a short handoff (findings, files, hashes); keep re-checks with the same reviewer (small contexts that need the earlier findings); ask developers for quiet test output; report usage only from a per-request transcript count.
+
 ## What did not help, or is unproven
 - Shortening role prompts by a few hundred characters was outweighed by other growth in the fixed block.
 - Routing roles to different models showed no demonstrated benefit in one trial; units that mix models with different prices cannot be compared as cost.

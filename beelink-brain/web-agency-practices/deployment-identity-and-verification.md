@@ -31,5 +31,12 @@ Report a site as online only after its real URL has been loaded in real browsers
 - A free static host may cap monthly or daily transfer; two vendor pages gave different numbers, so read the console.
 - Object storage availability on the free plan was unclear on the vendor's pages; confirm in the console before planning media delivery.
 
+## 7. Lessons from one launch (reported by a contributing project, 2026-12; verified there, not re-checked by Brain)
+- **Tests must never write into a deployable output folder.** Build test artefacts into a temporary folder and prove afterwards that the real build output is unchanged. In one launch a test suite rebuilt over the real build and a placeholder public key was deployed; nobody could sign in.
+- **A deploy guard should ask the service, not only check the shape.** Confirm with the provider that the built public key actually works, and read the served file back after deploying (see section 5).
+- **Fake command-line tools in tests must enforce the real tool's rules.** One hosting tool refuses configured paths outside the folder that holds its configuration file; a test fake did not enforce that, so the first real deploy failed. Mirror such rules in the fake or run one real dry run early.
+- **Test each user journey through the interface.** Server routes and a device page had passing tests while the screen that creates the pairing code did not exist.
+- **A free preview when billing is blocked:** static hosting on a free tier pointing at an existing free test backend, marked `noindex`, with isolated synthetic accounts, and the paid permanent target left unchanged for later; check the section 6 limits first.
+
 ## Evidence
 One project, 2026-11 to 2026-12; the deploy guard's tests passed 47 of 47.

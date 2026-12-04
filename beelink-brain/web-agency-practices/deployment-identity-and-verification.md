@@ -38,5 +38,14 @@ Report a site as online only after its real URL has been loaded in real browsers
 - **Test each user journey through the interface.** Server routes and a device page had passing tests while the screen that creates the pairing code did not exist.
 - **A free preview when billing is blocked:** static hosting on a free tier pointing at an existing free test backend, marked `noindex`, with isolated synthetic accounts, and the paid permanent target left unchanged for later; check the section 6 limits first.
 
+## 8. More launch lessons (reported by a contributing project, 2026-12; verified there, not re-checked by Brain)
+- **Enabling recurring deletion needs its own approval.** Give the act of switching it on an explicit approval flag; tying approval to a preview count lets an empty preview switch it on unapproved.
+- **Mutation suites can fill a memory-backed `/tmp`.** Thousands of leftover temp folders can exhaust the per-user quota; run full regressions with `TMPDIR` on disk, check free space first, and read a "disk quota exceeded" crash (errno 122) as a disk problem, not a product failure.
+- **Open a credential file only on the code path that uses it.** For test runs, a preload that refuses the gated files (real home paths only, so fixture homes still work) proves they stay unread.
+- **Read a neighbouring test suite's header before running it.** Names do not reveal that some suites read key files or call a vendor's sandbox.
+- **Seeding migrations can break restores.** A migration that inserts rows breaks a recovery order that restores data into a schema-only database; keep a structure-only restore target and test restoring both upgraded and not-yet-upgraded backups.
+- **Mocks drift from real provider answers.** A DNS tool tested only on mocks rejected a real provider's answer that listed existing records among the wanted ones; after the first read-only call to a real provider, save its answer shape as a fixture.
+- **Version document renderers explicitly.** Add a new renderer version instead of changing the old one, store a fingerprint of the version with each document and use it to pick the renderer, in every backend at once; refuse characters the output cannot encode instead of printing a substitute.
+
 ## Evidence
 One project, 2026-11 to 2026-12; the deploy guard's tests passed 47 of 47.

@@ -8,5 +8,6 @@ Reusable practices from small static-site and small-app deployments on free and 
 |---|---|
 | Deployment authentication, identity separation and "verify before asking" | [deployment-identity-and-verification.md](deployment-identity-and-verification.md) |
 | Cost-controlled serverless backend on a pay-as-you-go plan: listeners, media delivery, budgets, estimator | [cost-controlled-firebase-backend.md](cost-controlled-firebase-backend.md) |
+| Test isolation guard, public-page check after backend changes, media preservation, renewal timing, hosted-build downloads, permanent online records | [test-isolation-and-release-checks.md](test-isolation-and-release-checks.md) |
 
 How a company knowledge directory is organized: one canonical file per topic (context, infrastructure, project registry, security rules, authentication, deployment standard, owner decisions, lessons, changelog), one folder per customer (scope, architecture, status, checkpoint, test results, launch checklist), evidence tags on every line (verified, reported, owner decision, proposal, pending approval, unknown), and a start-of-session rule: read the index and the customer checkpoint, verify the real state, then act.

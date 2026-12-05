@@ -1,6 +1,6 @@
 # Token use and agent efficiency
 
-State: verified measurements from one coding-assistant setup in November 2026, with the limits stated. They are observations, not general rates.
+State: verified measurements from one coding-assistant setup in November and December 2026, with the limits stated. They are observations, not general rates.
 
 ## What the numbers mean
 - A sub-agent's completion notice showed the size of its final context plus its last output. It is not the amount processed and not a bill.
@@ -27,6 +27,16 @@ State: verified measurements from one coding-assistant setup in November 2026, w
 - Repair and re-check rounds used about 40 % of the input-equivalent units. Most of it came from resuming one developer whose context had grown to about half a million tokens: every repair request re-read that context.
 - Independent reviews were cheap for what they found: about 15 % of the units for three reviews that caught several high-severity deployment defects. Keep them.
 - What changed: send a repair round for an agent with a very large context to a fresh agent with a short handoff (findings, files, hashes); keep re-checks with the same reviewer (small contexts that need the earlier findings); ask developers for quiet test output; report usage only from a per-request transcript count.
+
+## Continue an agent or start fresh? Reshape retrieval or output? (measured December 2026, small tasks, two runs per cell unless stated)
+- **In one small test, continuing while the cache was warm was cheapest; after the cache expired, a fresh agent with a short handoff was cheaper.** Same follow-up task, same model; every run answered every question correctly (scored against a fixed answer key):
+  - fresh agent with a short handoff: about 64,000 input-equivalent units (three runs, nearly identical);
+  - agent continued after its cached context had expired: about 87,000 and 100,000, consistent with re-caching its earlier conversation;
+  - agent continued within minutes of its last turn: about 26,000 (one run).
+- **Batching questions did not save anything measurable.** Two runs sending all questions in one batched retrieval call used 77,924 and 89,227 units with 4 requests, against 80,983 and 81,319 units (word-search retrieval) and 82,158 units (full structured recall), 3 requests each. The batched call returned fewer bytes per question in an offline benchmark (about 200-400 against 1,100-2,000 for full structured recall), but that did not show up in the totals. Our reading (not measured): a small lookup already takes only about three requests, so there is little left to remove.
+- **Check what your client already does before summarising tool output.** In this setup the assistant wrote very large command output to a file and showed a short preview. A home-made digest that printed a 28,000-character summary of a large diff cost roughly 15-30 % more than the raw commands; a digest capped at 2,000 characters was about even. Any remaining value is plausibly reliability (exit code and failure lines always visible); not measured.
+- **Control cache state when comparing runs.** A rerun of an identical prompt minutes after a failed run looked about 70 % cheaper, apparently because its cache was warm. Report processed input (fresh input, cache writes and cache reads) next to weighted units, and compare warm runs only with warm runs.
+- **Repair rounds stayed expensive** (about 30 % of one development round). In this round, several review findings were checklist items: failure patterns missing common words such as "timed out" or "refused", symlinks pointing outside the allowed folder, an exit code claimed when it was not known, rejected input silently consumed. Untested advice: put such recurring findings into the first brief instead of waiting for review.
 
 ## What did not help, or is unproven
 - Shortening role prompts by a few hundred characters was outweighed by other growth in the fixed block.

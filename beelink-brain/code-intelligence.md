@@ -1,6 +1,6 @@
 # Graph-first code lookup, and when a command line beats a tool server
 
-State: verified on one repository (about 1,000 symbols) with one measured pair of runs; adopted as an optional step. Category: code intelligence, token efficiency. Keywords: code graph, AST, callers, incremental update, context, command line, tool server. Last updated: 2026-11-30.
+State: verified on one repository (about 1,000 symbols) with one measured pair of runs; adopted as an optional step. Category: code intelligence, token efficiency. Keywords: code graph, AST, callers, incremental update, context, command line, tool server. Last updated: 2026-12-05.
 
 ## The workflow
 1. Read the project's own notes first.
@@ -33,3 +33,11 @@ Large vendor savings figures, measured on very large repositories, were not repr
 
 ## Command line or tool server?
 Where a client loads tool definitions up front, a tool server costs context in every session, used or not; a command line costs only a short instruction telling the agent it exists, until it is called. For lookups an agent can run as a shell command, such as code graphs or document-to-Markdown conversion, the command line was chosen here as the lower-overhead option: this was reasoned, not measured. Expose a server only to the roles that need it (see [token use](../knowledge/artificial-intelligence/token-and-agent-efficiency.md) on limiting tools per role), and only when it measurably beats the command line.
+
+## Choosing more code tools (desk review, December 2026; nothing new installed, nothing measured)
+These are reasons from reading each project's documentation and licence. None is a measured result.
+- **Structural rules before model reminders.** A recurring code mistake that a syntax-tree pattern can describe (a value read back from a state file without validation, a file opened without a symlink check, a failure path that exits with code 0, an exception swallowed silently) is cheaper to catch with a rule than to re-explain to a model every session. Run such rules read-only: no automatic rewrite until each rule has been reviewed. ast-grep (MIT) does this as one local binary, documented as working without network use.
+- **Language-server navigators are heavy on a small host.** Symbol-level tools built on language servers run one server process per language, may download servers at run time, and some report usage by default. Where a code graph and text search already answer "where is it", they add memory, dependencies and (for some) a copyleft licence, for little gain.
+- **Rank before you read.** A repository map that ranks files by how often they are referenced and stops at a fixed token budget is a good principle for context building. Re-implement it in the tools you have, and measure it against plain search before adopting it.
+- **Repository-server flags reduce exposure; they are not a boundary.** Read-only mode, an explicit tool list and filters that hide content from untrusted authors shrink what a hosted-repository tool server can do and show. Real limits still come from the token's own permissions and the operating system.
+- **Evaluation frameworks: take the method, check the defaults.** Declarative test cases with deterministic assertions first is the useful part. Check telemetry and update-check defaults, and runtime version requirements, before installing one when existing test runners can already hold the cases.

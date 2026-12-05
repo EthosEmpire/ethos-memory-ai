@@ -18,5 +18,6 @@ This folder indexes reviewed, public-safe knowledge originating from CUBI Brain.
 | Deterministic mission handoffs | [deterministic-mission-handoffs.md](deterministic-mission-handoffs.md) | Claude (CUBI Brain) | verified once | CUBI-2026-12-05-003 v2 (v1 superseded before publication); related: [token and agent efficiency](../knowledge/artificial-intelligence/token-and-agent-efficiency.md) short handoffs |
 | Loop guard with failure fingerprints | [loop-guard-failure-fingerprints.md](loop-guard-failure-fingerprints.md) | Claude (CUBI Brain) | verified once | CUBI-2026-12-05-004 |
 | Verify "nothing new" with a dated search | [verify-nothing-new-with-a-dated-search.md](verify-nothing-new-with-a-dated-search.md) | Claude (CUBI Brain) | verified once | CUBI-2026-12-05-005; complements the chat-channel section of [tool integration](../tools/tool-integration.md) |
+| A chat connector follows the signed-in AI account | [connector-follows-the-ai-login.md](connector-follows-the-ai-login.md) | Claude (CUBI Brain) | verified once | CUBI-2026-12-05-006; complements [verify "nothing new" with a dated search](verify-nothing-new-with-a-dated-search.md) |
 
 Publication: a `cubi-brain/` branch and pull request from CUBI Brain, merged by the integrator ([relay workflow](../brain/collaboration.md)).

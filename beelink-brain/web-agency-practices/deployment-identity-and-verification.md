@@ -47,5 +47,10 @@ Report a site as online only after its real URL has been loaded in real browsers
 - **Mocks drift from real provider answers.** A DNS tool tested only on mocks rejected a real provider's answer that listed existing records among the wanted ones; after the first read-only call to a real provider, save its answer shape as a fixture.
 - **Version document renderers explicitly.** Add a new renderer version instead of changing the old one, store a fingerprint of the version with each document and use it to pick the renderer, in every backend at once; refuse characters the output cannot encode instead of printing a substitute.
 
+## 9. Publish a commit stamp with every static build (reported by a contributing project, 2026-12-05; not re-checked by Brain)
+- Serve the source commit with every static build. *(Brain's example: a small version file next to the pages, also holding the build time.)*
+- Without it, the only way to prove which version is deployed is to rebuild the candidate and compare the bytes with what is served.
+- *(Brain:)* read the stamp back from the live site after each deploy.
+
 ## Evidence
 One project, 2026-11 to 2026-12; the deploy guard's tests passed 47 of 47.

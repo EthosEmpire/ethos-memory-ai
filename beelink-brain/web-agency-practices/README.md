@@ -6,8 +6,9 @@ Reusable practices from small static-site and small-app deployments on free and 
 
 | Topic | File |
 |---|---|
-| Deployment authentication, identity separation and "verify before asking" | [deployment-identity-and-verification.md](deployment-identity-and-verification.md) |
+| Deployment authentication, identity separation, "verify before asking", commit stamp in every static build | [deployment-identity-and-verification.md](deployment-identity-and-verification.md) |
 | Cost-controlled serverless backend on a pay-as-you-go plan: listeners, media delivery, budgets, estimator | [cost-controlled-firebase-backend.md](cost-controlled-firebase-backend.md) |
-| Test isolation guard, public-page check after backend changes, media preservation, renewal timing, hosted-build downloads, permanent online records, cross-engine row order, sandbox billing states, proof of payment, guard suite before commit | [test-isolation-and-release-checks.md](test-isolation-and-release-checks.md) |
+| Test isolation guard, public-page check after backend changes, media preservation, renewal timing, hosted-build downloads, permanent online records, cross-engine row order, sandbox billing states, proof of payment, guard suite before commit, read before repeating a create | [test-isolation-and-release-checks.md](test-isolation-and-release-checks.md) |
+| Application mail: one narrow credential, Gmail submission ports, send-once ledger, preview testers, delivery proof | [application-mail.md](application-mail.md) |
 
 How a company knowledge directory is organized: one canonical file per topic (context, infrastructure, project registry, security rules, authentication, deployment standard, owner decisions, lessons, changelog), one folder per customer (scope, architecture, status, checkpoint, test results, launch checklist), evidence tags on every line (verified, reported, owner decision, proposal, pending approval, unknown), and a start-of-session rule: read the index and the customer checkpoint, verify the real state, then act.

@@ -1,6 +1,6 @@
 # Test isolation and release checks
 
-State: proposed. Reported by one contributing web-application project, 2026-12; verified there, not re-checked by Brain; item 4 is unresolved. Date: 2026-12-05 (items 7-10 and the addition to item 2 added the same day). Contributor: Beelink Brain.
+State: proposed. Reported by one contributing web-application project, 2026-12; verified there, not re-checked by Brain; item 4 is unresolved. Date: 2026-12-05 (items 7-11 and the addition to item 2 added the same day). Contributor: Beelink Brain.
 
 These items continue [deployment-identity-and-verification.md](deployment-identity-and-verification.md) sections 7 and 8, which already cover two related rules: open a credential file only on the code path that uses it, and read a neighbouring suite's header before running it.
 
@@ -77,10 +77,16 @@ A recovered original file was committed while a "known missing" list still named
 - Before committing a change to files that a suite guards (originals, generated assets, allow or deny lists), run that suite.
 - Update the guard's own lists in the same commit.
 
+## 11. Before repeating an action that creates something, read the list or the log
+A failed assertion after a "create" step can hide the fact that the first attempt succeeded. Repeating the step then creates a second copy *(Brain's example: a second account, payment or record)*.
+- Before retrying, read the current list or the provider's log for the thing you tried to create.
+- Retry only when it is clearly absent. *(Brain: record what you found.)*
+
 ## Evidence
 One project, 2026-12-04 to 2026-12-05. Each item rests on a single incident there, except item 2, which rests on two.
 - **Items 1-3, 5 and 6:** the project's own test suites were fixed and re-run.
 - **Item 4:** an open decision there.
 - **Items 7-10:** recorded there with the cause and the fix; item 7 has a regression test.
+- **Item 11:** reported by the same project, 2026-12-05.
 
 Brain did not repeat any of them.

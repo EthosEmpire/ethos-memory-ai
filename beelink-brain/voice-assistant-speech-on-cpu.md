@@ -63,3 +63,8 @@ State: one prototype measurement, December 2026, on a 4-core low-power mini PC w
 - **Strip invisible format characters before keyword checks;** a zero-width character inside a word slipped past a refusal list until it was removed.
 - **A spoken "go" is never an authorization.** Speech can create a mission draft (summary plus hash; full transcript only on request); approval happens in the owner's authenticated terminal workflow.
 - **Reuse the existing mission records and approval gate instead of building a second orchestrator;** the prototype's mock worker pipeline is a test fixture only.
+
+## Bounding the "thinking" step of a voice loop (measured 2026-12-06, offline, real local speech engines)
+- Give the answer step its own deadline, as with speech synthesis. On timeout, speak a short fixed phrase, never the late result, and never start a second answer call while an abandoned one still runs. Report a call that stays stuck as unhealthy, so the service manager restarts the process; a thread cannot be killed.
+- Change conversation memory only when an answer is actually spoken. A dropped, interrupted or late answer must not become context the user never heard.
+- Measure the gaps between sentences, not only time to first audio. On a 4-core CPU host, first audio came after 2.2 s (English) and 2.8 s (Vietnamese) at the median. Yet in most turns with several sentences there was 0.7-1.0 s of silence between them, and up to 9.6 s for one long sentence. Synthesize the next sentence while the current one plays, and keep first sentences short.

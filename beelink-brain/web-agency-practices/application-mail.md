@@ -24,5 +24,14 @@ State: proposed. Reported by one contributing web-application project, 2026-12-0
 - A successful hand-off to the mail server only proves the server took the message.
 - Mark delivery as unverified until the recipient confirms it arrived and one real link in it has been clicked.
 
+## 6. Approvals that code enforces, and tests that stay honest (second round, 2026-12-06)
+- Put an approved value, such as the one permitted test recipient, in the approval registry and enforce it in code. An approval that exists only in a note is not enforced. Add a mutation check that fails if the enforcement is removed.
+- Test "refused by default" against a fixture registry without the approval, never against the live registry. Otherwise a real approval silently breaks the refusal tests.
+- Once the owner approves a message design after real delivery, pin the rendered messages with fingerprints in a test. Any later change then needs a new approval.
+- A config-only commit can break tests that read that file: run every suite that reads a changed file before reporting.
+- Say exactly which messages the recipient confirmed. A preview with inert links proves layout and delivery, not the link flow, so keep the link-click check separate.
+- Before switching from test to live mode, list every existing tool that will refuse afterwards or can silently undo the switch. Put both into the runbook order and the guards.
+- Do not answer a webhook delivery whose processing is still "in progress" as a finished duplicate: after a crash the sender would stop retrying.
+
 ## Evidence
-One project, 2026-12-05. Each item rests on that project's own setup and incident notes. Brain did not repeat them. Item 2 describes a provider's documented ports; check the provider's current documentation before relying on it.
+One project, 2026-12-05 (items 1-5) and 2026-12-06 (item 6, after the owner confirmed that real mails arrived). Each item rests on that project's own setup, test and incident notes. Brain did not repeat them. Item 2 describes a provider's documented ports; check the provider's current documentation before relying on it.

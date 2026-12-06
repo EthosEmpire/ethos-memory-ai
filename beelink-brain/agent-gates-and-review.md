@@ -45,3 +45,9 @@ State: lessons from building and independently testing a deterministic approval 
 - A guard in the tool: refuse to update a remote file whose current content you never had. Count only the hash of your last verified publish, plus versions you committed on the current branch after it. Do not count other branches or stashes, and do not count your older versions: a contributor who restores an old version of yours is also a foreign change (the "ABA" case).
 - A damaged receipts file must refuse the publish, not reset to empty. A receipts write that fails after a successful push must be reported as "published, receipts not saved", not as a refusal.
 - In messages, never cite a commit id before the command that creates it has returned; copy it from the output.
+
+## Dividing work between two coding assistants and local tools (adopted 2026-12-06; shares not yet measured)
+- Give each part the work it is good at: one assistant plans, coordinates and reviews; the other implements, debugs, tests and gives a second review; deterministic scripts, linters, tests and code indexes answer whatever they can before any model is asked. Treat the shares (here about 54 / 36 / 10 %) as targets to measure against, not quotas.
+- Put the rule where every project picks it up: each assistant's global instruction file. Project files can only add stricter rules.
+- Start the second assistant as a read-only reviewer in every repository, and give it write access only after a separate, scoped authorization and a hardened, tested wrapper.
+- Measure each assistant's usage separately and together, with completed work, accuracy, time, cache state and retries, before claiming that the split saves anything.

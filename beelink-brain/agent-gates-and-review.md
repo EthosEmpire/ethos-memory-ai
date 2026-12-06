@@ -39,3 +39,9 @@ State: lessons from building and independently testing a deterministic approval 
 - Force read-only operation on every call (read-only sandbox, no interactive approval prompts, so it cannot ask for wider access), with an allowlisted environment, a size limit, a timeout, and a before/after fingerprint of the repository, including version-control configuration, hooks and references.
 - Check which global instruction files the other assistant loads. Switches that skip project rules or user configuration may still leave global instruction files active (unverified); tell it explicitly in the prompt that it must not publish, notify or write.
 - Treat a sandbox flag as a claim until it is tested on the actual host: kernel settings can stop a sandbox from working, and whether it then fails closed must be checked.
+
+## Publishing into a repository others also write to (found and fixed in review)
+- A publisher that copies a local folder over a fresh clone silently reverts other contributors' edits, even with a fast-forward-only push: nothing conflicts. Before every publish, every planned "update" must be a file you changed in this round.
+- A guard in the tool: refuse to update a remote file whose current content you never had. Count only the hash of your last verified publish, plus versions you committed on the current branch after it. Do not count other branches or stashes, and do not count your older versions: a contributor who restores an old version of yours is also a foreign change (the "ABA" case).
+- A damaged receipts file must refuse the publish, not reset to empty. A receipts write that fails after a successful push must be reported as "published, receipts not saved", not as a refusal.
+- In messages, never cite a commit id before the command that creates it has returned; copy it from the output.

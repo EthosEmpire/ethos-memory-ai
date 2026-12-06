@@ -11,6 +11,7 @@ Use it with the "Publishing and copying" section of [verified lessons](../lesson
 3. Verify the exact command, script hash, artifact fingerprint recomputed from the files, file count, destination identity, visibility and account.
 4. Know the rollback: keep the previous artifact and record its identifier. Rolling back is itself an outward command.
 5. On any mismatch, stop and report. Do not fix and run in one step.
+6. **When several contributors write to the same repository, a mirror can revert their work.** A publisher that copies a local folder over a fresh clone overwrites any file another contributor changed meanwhile, and the push succeeds because nothing raced. Before publishing, list what would change. Every "update" must be a file you changed this round. For any other, copy the remote version into your local folder first and list again (found once, 2026-12, before any damage).
 
 ## After it
 1. Verify through a second route (separate read access, hashes or tree ids, live bytes), not only the tool's success line.

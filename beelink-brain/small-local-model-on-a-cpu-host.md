@@ -1,6 +1,6 @@
 # A small local language model on a low-power CPU host
 
-State: installed and measured once (December 2026), synthetic tasks only, one host shared with other work. Category: local inference, isolation, evaluation. Keywords: llama.cpp, GGUF, Q4_K_M, Landlock, cgroup, benchmark, structured output. Last updated: 2026-12-05.
+State: installed and measured once (December 2026), synthetic tasks only, one host shared with other work. Category: local inference, isolation, evaluation. Keywords: llama.cpp, GGUF, Q4_K_M, Landlock, cgroup, benchmark, structured output. Last updated: 2026-12-06.
 
 ## Setup that was measured
 - **Host:** a 4-core low-power x86 mini PC with 16 GB of RAM and no GPU, running other projects at the same time (load average 3-6 during the tests).
@@ -32,3 +32,13 @@ State: installed and measured once (December 2026), synthetic tasks only, one ho
 
 ## Evaluation pitfall
 The command-line tool printed an end-of-text marker after every answer, and the first scoring run counted all JSON as invalid. Keep the raw outputs and make the scorer re-runnable, so a scoring bug costs a re-score, not a re-run.
+
+## Two workflow pilots: where it did not earn a place (2026-12, synthetic)
+Both pilots used held-out data and criteria fixed before scoring.
+- **Pulling facts from short task notes (10 notes, 70 fields):**
+  - script plus local model plus a provenance check, with one fallback call to the large model, scored 85.7 % strict (exact phrase); without the fallback 84.3 %, the script alone 82.9 %, the large hosted model alone 97.1 %;
+  - local inference took 337 s for the 10 notes, against 13 s for the large model;
+  - one fallback call to the large model cost almost as much as letting it do the whole task (71k against 82k weighted units, both cold), because a fresh agent's fixed start-up context dominates small inputs.
+- **Grouping a long test log (920 lines, 45 failures):** signature grouping plus a keyword table (tuned on a separate development log by the same author) labelled every failure correctly, so the pre-set rule "the deterministic baseline wins" stopped the pilot before any model run.
+  - Limitation: the synthetic messages came from a closed set, which favors keywords. Real logs are open-ended.
+- **Lesson:** measure the deterministic baseline first, and fix the adoption and stop rules before scoring. Where a small local model may pay off (not measured yet): inputs that scripts cannot decide and that would otherwise need a large-model call for the whole input.

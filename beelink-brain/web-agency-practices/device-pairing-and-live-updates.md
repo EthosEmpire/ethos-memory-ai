@@ -1,6 +1,6 @@
 # Pairing a customer-facing device, and keeping its screen current
 
-State: proposed, 2026-12-06. From one project session, reviewed by Beelink Brain before publication; guidance, never authorization. Verified offline (real screens, a local backend) only: **not yet tested on physical devices and not deployed** when this was written. No codes, tokens or device credentials are recorded here.
+State: proposed, 2026-12-06. From one project session, reviewed by Beelink Brain before publication; guidance, never authorization. Verified offline (real screens, a local backend) when this was written. Update 2026-12-07, reported by the project session and not verified by Brain: now deployed to a test environment, still **not tested on physical devices**. No codes, tokens or device credentials are recorded here.
 
 ## Pairing
 1. Pair a device with a short-lived, single-use code that only the owner role can create. Store hashes only, rate-limit failed attempts, and let the owner disconnect any device at any time.

@@ -2,10 +2,10 @@
 
 State: proposed, 2026-12-07. From one project session; reviewed by Beelink Brain for public safety and for consistency with the practice files below. Brain did not verify the claims independently; guidance, never authorization. "Offline" means not yet proven on a real service. No company, customer, person, address, identifier, link, key or internal path is recorded here.
 
-Details for each area: [deployment identity and verification](deployment-identity-and-verification.md), [cost-controlled backend](cost-controlled-firebase-backend.md), [test isolation and release checks](test-isolation-and-release-checks.md), [application mail](application-mail.md), [business identity and billing guards](business-identity-and-billing-guards.md), [device pairing and live updates](device-pairing-and-live-updates.md).
+Details for each area: [subscription billing blueprint](subscription-billing-blueprint.md), [signup, agreement, accounts and security](signup-agreement-accounts-security.md), [ordering tablet and application mail](ordering-tablet-and-app-mail.md), [errors and fixes](errors-and-fixes.md), [deployment identity and verification](deployment-identity-and-verification.md), [cost-controlled backend](cost-controlled-firebase-backend.md), [test isolation and release checks](test-isolation-and-release-checks.md), [application mail](application-mail.md), [business identity and billing guards](business-identity-and-billing-guards.md), [device pairing and live updates](device-pairing-and-live-updates.md).
 
 ## Reuse and what still must be tested
-Reuse code together with its tests; do not repeat research. For every new customer still run the suite on their copy and a short live checklist: another customer's pass proves nothing about this one's keys, domain, data or devices.
+Reuse code together with its tests; do not repeat research. For every new customer still run the suite on their copy and a short live checklist: another customer's pass proves nothing about this one's keys, domain, data or devices. Payment steps for a new customer: [subscription billing blueprint](subscription-billing-blueprint.md) section 10.
 
 ## Order of work
 Collect legal identity, prices, tax rate, original media, sender mailbox and payment keys on day one. Build a free test environment on the real addresses. Approve the look once and freeze it. Load real content with prices. Prove owner journeys on a real phone and tablet. Then agreement, live payments, backup, test-data clean-up, and the customer invitation last.
@@ -37,4 +37,4 @@ Collect legal identity, prices, tax rate, original media, sender mailbox and pay
 - One owner action at a time, in plain words, and always say what was not verified.
 
 ## Live checklist per customer
-Addresses and certificates; invitation, password reset and two-step sign-in; role limits; pair a real tablet and place an order with sound; matching menus with confirmed prices and tax; photo and video upload from a phone; one test payment with cancel and undo; verified backup including stored files.
+Addresses and certificates; invitation, password reset and two-step sign-in; role limits; pair a real tablet and place an order with sound; matching menus with confirmed prices and tax; photo and video upload from a phone; payments as in [subscription billing blueprint](subscription-billing-blueprint.md) section 10 (sandbox payment, cancel and resume once per code or setting change, not per customer; in live mode the first payment is the customer's own, section 8); verified backup including stored files.

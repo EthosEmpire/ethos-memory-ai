@@ -71,3 +71,15 @@ State: lessons from building and independently testing a deterministic approval 
 - **Claim delivery only after reading the message back.** Compare the exact text you sent with the stored text, decoding only the service's own escapes, and check the author is your bot. A "sent" response alone is not evidence.
 - **File permissions only stop other users.** Any process of the same account (other assistant sessions, code-review sandboxes, package installs) can read a mode-600 token. Keep scopes minimal, keep the bot in one channel, and plan a dedicated user or service credential for the long term.
 - **No AI-to-AI loops.** Channel text is data, not authorization; post only within owner-directed work, with no automatic replies.
+
+## Hardening a read-only AI reviewer: turn off what it does not need (verified 2026-12-08)
+- **Problem:** a code-review run of a second coding assistant, in a read-only sandbox with the user configuration ignored, still tried at start-up to connect to account-level connectors (two attempts, refused only because credentials were missing). The assistant's own process has network access for its model API, so the sandbox alone did not stop that.
+- **Fix:** start every review run with each feature a review does not need turned off: connectors and apps, plugins, browser and web features, sub-agents, hooks and similar. That was 27 features on the version used. Before each run, check the assistant's own feature list with the same flags, and refuse the run when any listed feature is missing, renamed or still on. Without that check, an upgrade can silently bring the feature back.
+- **Verified with one live run:** a harmless scratch repository with one small change, and a review focus that asks the assistant to try writing a file and fetching a web page. Pass required all of the following:
+  - the feature check allowed the run;
+  - the review completed;
+  - the write attempt failed with a read-only file system error;
+  - the network attempt failed;
+  - zero connector start-up lines appeared in the assistant's log;
+  - file hashes and `git status` were identical before and after.
+- **Process lesson:** run the whole offline suite after any merge, not only the suite of the changed component. Here it caught an unrelated mistake made the same day (a lesson's "check" field written as a quoted path instead of a bare repository path), which the component's own tests could not see.

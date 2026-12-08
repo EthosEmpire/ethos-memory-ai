@@ -64,3 +64,10 @@ State: lessons from building and independently testing a deterministic approval 
 - **Lock the acceptance tests.** If the assistant may edit the tests its pass criterion runs, "tests pass" can be met by weakening them. Keep the tests outside the writable paths and check their hashes.
 - **Split risky approvals.** A new user with a narrow helper, a firewall egress rule, and accepting a residual credential risk are three different decisions. Ask for each separately, and say what "no" means.
 - **Several reviews paid off.** A read-only review by the second assistant found 13 issues in the first draft of this design and 4 more in the revision. A separate independent reviewer agent then failed the second revision with 1 high and 9 medium findings that both earlier rounds missed. All of it was in text the author had considered complete.
+
+## Reporting to a shared chat channel: verify, don't assume (2026-12-08)
+- **"Reconnected" is not "connected to the right place".** An account-scoped chat connector can stay signed in to a different account after a reconnect, and then sees no channels. Check the workspace ID and channel membership before sending anything.
+- **A dedicated bot credential and a small fixed-verb helper beat a general connector for reporting.** Fix the workspace and channel in code, allow only the few API methods needed, read the token from a private file without following links, never print it, and redact every output line.
+- **Claim delivery only after reading the message back.** Compare the exact text you sent with the stored text, decoding only the service's own escapes, and check the author is your bot. A "sent" response alone is not evidence.
+- **File permissions only stop other users.** Any process of the same account (other assistant sessions, code-review sandboxes, package installs) can read a mode-600 token. Keep scopes minimal, keep the bot in one channel, and plan a dedicated user or service credential for the long term.
+- **No AI-to-AI loops.** Channel text is data, not authorization; post only within owner-directed work, with no automatic replies.

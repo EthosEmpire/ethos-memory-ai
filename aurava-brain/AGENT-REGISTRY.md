@@ -7,13 +7,13 @@ The one list of who can be given work. Guidance only: an entry grants no permiss
 ## Entries
 
 ### brain-scripts
-- purpose: check the guides, record finished work, update measurements, publish reviewed Markdown
+- purpose: check the guides, record finished work, update measurements, prepare reviewed Markdown for public sharing
 - runs on: deterministic scripts, no model
-- tools and scope: `scripts/aurava-brain-verify`, `aurava-brain-record`, `aurava-brain-update`, `aurava-brain-publish`
+- tools and scope: `scripts/aurava-brain-verify`, `aurava-brain-record`, `aurava-brain-update`
 - inputs: repository files and local session logs
 - output: exit code and a short text report
 - knowledge: `aurava-brain/SYSTEM.md`
-- limits: publishing needs the owner's own settings and token
+- limits: public sharing is by reviewed pull request
 - accepts when: exit code 0
 - escalates to: the session that ran it
 - version: 2026-12-05
@@ -47,12 +47,12 @@ The one list of who can be given work. Guidance only: an entry grants no permiss
 
 ### codex-narrow
 - purpose: second-model answer on a few named, non-sensitive files
-- runs on: Codex, the model named in the user's settings, existing login
+- runs on: Codex, the model named in the user's settings
 - tools and scope: `scripts/aurava-codex`; Codex tools off; only the named files and the task are sent
 - inputs: a task and file names relative to the repository
 - output: answer text and a usage line with token counts
 - knowledge: `docs/TOKEN-EFFICIENCY.md`
-- limits: only listed source and text file types, task file `.md` or `.txt`; refuses private names, known credential shapes and large input, which is a screen and not a guarantee; sends text to an external provider, so name only files that may leave; Codex's own folder stays writable and the network open, so keeping other files unread depends on its tools being off
+- limits: only listed source and text file types; large input is refused; sends text to an external provider, so name only files that may leave
 - accepts when: exit 0 and no tool use; the answer is checked by a test or by the primary worker
 - escalates to: the primary worker
 - version: 1 (2026-12-05)
@@ -100,7 +100,7 @@ The one list of who can be given work. Guidance only: an entry grants no permiss
 ### lean-reviewer
 - purpose: independent review or audit of one bounded change
 - runs on: Claude subagent defined in the user's agent folder
-- tools and scope: shell and file reading; told to edit nothing, which is not an enforced sandbox
+- tools and scope: shell and file reading; told to edit nothing
 - inputs: scope, intentions to attack and limits, written in the brief
 - output: verdict, findings with file and line, what was not checked
 - knowledge: `aurava-brain/MISTAKES.md`

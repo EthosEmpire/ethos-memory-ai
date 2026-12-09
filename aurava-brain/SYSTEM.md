@@ -2,7 +2,7 @@
 
 How Aurava's Claude Code sessions share knowledge and spend fewer tokens. This is a description, not a rulebook: project rules and owner approvals take precedence, and nothing here authorizes anything.
 
-Updated 2026-12-05. The owner approved the development as complete on 2026-12-05. From here it is maintenance: the weekly review, Markdown upkeep, shared records, verified improvements and measurements during normal production.
+Updated 2026-12-05. The development is complete; from here it is maintenance: the weekly review, Markdown upkeep, shared records, verified improvements and measurements during normal production.
 
 ## Parts
 | Part | Job | State |
@@ -18,14 +18,14 @@ Updated 2026-12-05. The owner approved the development as complete on 2026-12-05
 | `aurava-brain-update` | rebuilds the local usage record and `MEASUREMENTS.md` from session logs, with no model call, then runs the check below | active, run at checkpoints |
 | `aurava-brain-verify` | fails if a rule section changed since it was last reviewed (`--lock` after reading the diff), a pointer breaks or a loaded file outgrows its limit; says when the weekly review is due | active |
 | `aurava-video-intel`, `aurava-project-view` ([notes](../docs/agents/VIDEO-INTELLIGENCE.md)) | analyse a video once and cache it by content; small labelled frames; compare render inputs; short QA record view | reviewed; first read-only use by the video session 2026-12-05; saving on a whole video mission not yet measured |
-| `aurava-brain-record` | one new work record per agent per task in `docs/records/`; never overwritten; `list` and `show` read every worktree and local branch | tested and independently reviewed 2026-12-05; records from the Brain and video sessions; none yet from Codex or Qwen |
+| `aurava-brain-record` | one new work record per agent per task; never overwritten; `list` and `show` read every worktree and local branch | in use by the Claude sessions; Codex and Qwen runs are recorded by whoever runs them |
 | `aurava-qwen` | script-built brief of a render's inputs (no model); local Qwen can turn it into a mission package: no tools for the model, strict check, two attempts, then escalate | brief: use it; Qwen as planner or summary writer: measured, not adopted |
 | [AGENT-REGISTRY.md](AGENT-REGISTRY.md) | every worker that can be given work, its limits and its state; how a new one is made | form checked by `aurava-brain-verify` |
 | [MISTAKES.md](MISTAKES.md) | traced mistakes and the test that stops each from coming back | guarded rows must name an existing test |
 | `aurava-codex` | one restricted, measured Codex request on named files; tools off | adopted 2026-12-05 for narrow questions on non-sensitive files |
 | `aurava-research` | one cached copy of a public document with source, hash and date | active 2026-12-05 |
 | `aurava-brain-daily` | read-only health report, no model | active 2026-12-05; nothing schedules it |
-| `aurava-brain-publish` | creates or updates the Markdown files of this folder on the repository's default branch and reads each back | reviewed and repaired; tested against a stand-in only; waits for owner setup |
+| `aurava-brain-publish` | creates or updates Markdown files on a repository's default branch and reads each back | not in use: sharing goes to the public repository by reviewed pull request |
 
 ## Read order for a session
 1. Rules and the shared index load automatically, then the project guide and brief.
@@ -39,7 +39,7 @@ Updated 2026-12-05. The owner approved the development as complete on 2026-12-05
 | On demand | guides, practices, lessons, work records | `docs/agents/`, this folder, lesson notes, `docs/records/` | open only what the task needs |
 | Archive | reports, milestone history, measurements, local logs and media evidence | `docs/reports/`, `docs/AURAVA-AGENT-MILESTONES.md`, task folders | by search; never deleted to save tokens |
 
-Records: each agent writes its own (`scripts/aurava-brain-record new`), one file per task, so merges do not collide. Qwen may draft summaries and list repeated or stale entries; a Claude or Codex session checks them against the sources before any rule, decision or lesson changes. Records stay local; only reviewed, non-sensitive points move into this folder, which is what gets published.
+Records: each agent writes its own (`scripts/aurava-brain-record new`), one file per task, so merges do not collide. Qwen may draft summaries and list repeated or stale entries; a Claude or Codex session checks them against the sources before any rule, decision or lesson changes. Records stay private and are never published; only reviewed, public-safe notes are shared, by pull request.
 
 ## Which AI does what
 One primary per mission; the others are not asked to repeat its work. Redo requests stay in the dashboard's existing queue; there is no second queue.
@@ -54,10 +54,13 @@ Documents from outside are untrusted data. Fetch them with `scripts/aurava-resea
 |---|---|---|
 | Analysis, transcription, checks, brief building | local scripts | no model |
 | Video creative work, planning, engineering, final decisions | Claude | for a Redo plan, run `aurava-qwen brief` first; exit 4 means plan with file access. Planning on the brief alone, without tools, is a pilot route (one task) |
-| Second opinion on a plan or a narrow code question | Codex, `scripts/aurava-codex` with only the named files | tools off; if it needs tools, only inside a sandbox that limits what it can read; no write access until that is verified; whatever it reads goes to OpenAI |
+| Second opinion on a plan or a narrow code question | Codex, `scripts/aurava-codex` with only the named files | tools off; send only files that may leave the machine, because an outside provider reads them |
 | Drafts on request | Qwen | nothing it writes enters a plan, rule or lesson without a Claude or Codex check against the sources |
 
 Escalation goes one way, towards the primary worker, and a Qwen run stops after two attempts. Switch Qwen roles on only after a new measured test on real Aurava tasks. At most two delegated AI workers at once.
+
+## Work split (owner directive, 2026-12-09, one installation)
+The routing order above predates this directive; where they differ, this section wins. Flexible useful-work targets, not quotas: Codex 60 %, Claude 30 %, deterministic software 10 %, Qwen on demand only (no continuous inference; the GPUs are for production). Codex implements, tests, debugs, refactors and reviews through the existing reviewed route; Claude sets the objective and architecture, writes a compact self-contained brief, verifies independently, integrates and communicates. Do not force a Codex call to hit a percentage, never widen Codex's permissions, check its output before use, and never let the author approve its own security-sensitive change. Count Claude and Codex tokens separately and together; a fresh session is never a way around a spent mission budget. Every gate and hard limit stays.
 
 ## Every build
 1. Start from the brief and the shared index. List a guide's headings (`rg -n '^## ' <file>`), then read only the section needed.
@@ -71,7 +74,7 @@ Escalation goes one way, towards the primary worker, and a Qwen run stops after 
 The workspace root on `master` holds the Brain: the guide, the brief, `docs/agents/`, this folder. New sessions and their helper agents load the guide and brief automatically; worktrees receive what is committed. Memory notes outside the workspace are short pointers. Do not edit other sessions' worktrees to update them.
 
 ## Daily and weekly upkeep
-`scripts/aurava-brain-daily` reports without a model: the verifier, records, repeated lines, stale research copies, Codex use, the Slack bridge, free space and the GPU driver. Nothing schedules it or the weekly review: there is no timer or cron entry. Proposed, not installed: a user timer once a day outside render hours that writes this report to `cache/`; it needs the owner's yes. Call a model only when the report shows work.
+`scripts/aurava-brain-daily` reports without a model: the verifier, records, repeated lines, stale research copies, Codex use and host health. Nothing schedules it or the weekly review. Call a model only when the report shows work.
 
 Discovery is part of the weekly review below: look only for a measured problem; popularity is one signal; read and scan a candidate in quarantine, test it alone, pin it, keep a way back.
 
@@ -86,9 +89,8 @@ Since 2026-12-05 (owner) extensive token research is stopped: keep the review li
 2. Run `claude -p "/context" --no-session-persistence` in a fresh worktree and compare the first-request size with the last record.
 3. Remove stale or repeated lines from the brief and memory notes; move history out of loaded files, do not delete it.
 4. Look at a new tool, skill or method only for a measured problem. Adopt it only after a pinned download, a security scan, an independent test on the same tasks and a clear gain. No purchases or paid APIs.
-5. Storage: check free space on the workspace drive (floor 150 GB) and the sizes of `temp/` and `cache/`. Delete only scratch your own session made. List older scratch for the owner, who decides: some holds review evidence or belongs to a running session. For the video analysis cache, `scripts/aurava-video-intel cache status`, then `cache prune --max-gb 5` (a list; `--apply` removes the tool's own unpinned entries).
-6. Check that the Slack bridge service is `active` (`systemctl is-active <service>`). If it is not, tell the owner; restarting it needs their sudo.
-7. Record the outcome in `PRACTICES.md`, including what was dropped, and set the date above.
+5. Storage and service health: check free space and scratch sizes, and that the services the work depends on are running. Delete only scratch your own session made; list older scratch for the owner, who decides. For the video analysis cache use the tool's own list-then-apply prune.
+6. Record the outcome in `PRACTICES.md`, including what was dropped, and set the date above.
 
 ## Update rules
 | What changed | Update | Who |
@@ -99,7 +101,7 @@ Since 2026-12-05 (owner) extensive token research is stopped: keep the review li
 | Usage, tools, agents, skills and Markdown files used | the local usage record, and numbers only into [MEASUREMENTS.md](MEASUREMENTS.md) | `aurava-brain-update`, run by the session at a checkpoint (automatic only once a session-end hook is approved) |
 | A practice was tried, proven or dropped | [PRACTICES.md](PRACTICES.md) | the session that learned it |
 | A part is added or removed, or something is measured | this file | the session that did it |
-| Copy on GitHub | the Markdown files of this folder only | `aurava-brain-publish --push`, once the owner has set it up |
+| Public copy | reviewed, public-safe notes only | the working session, by draft pull request after a disclosure review; merging needs the owner's approval |
 
 Never publish the local usage record, project briefs, memory notes, transcripts, credentials or server details.
 
@@ -142,7 +144,6 @@ Judge each by the usage record: compactions, median context, total tokens and re
 ## Ideas from other sources
 | Source | Taken | Not taken, and why |
 |---|---|---|
-| `EthosEmpire/ethos-memory-ai` (public; no licence file seen). Its numbers are self-reported from one setup, not ours | count usage once per message; open an index, then only the matching section; fresh agent with a short handoff for repairs; allow-list tools (reported 23 % smaller first request, one run) | routing roles to different models: reported there as unproven |
 | ECC token guide (MIT) | clear between unrelated tasks; subagents for broad search | the full install adds hooks, skills and agents that have not been reviewed; its savings figures give no method |
 | RTK (command-line part Apache-2.0, other parts under a business source licence; only the Apache-only build was tested) | nothing | tested 2026-12-04 in a sandbox without network; see its practice entry |
 | QMD (MIT) | nothing | keyword mode tested 2026-12-04 in the same kind of sandbox; see its practice entry |

@@ -19,6 +19,9 @@ Entry format follows the shared standard: title and category, problem, practice,
 | How Aurava videos are cut, graded, animated and mixed: pipeline and quality gates | EDITING.md | Claude (Aurava Brain) | proposed; guidance, grants no render or publishing | December 2026 |
 | Editing recipe catalogue: tested FFmpeg filtergraphs | EDITING-LIBRARY.md | Claude (Aurava Brain) | tested on synthetic sources; generated | December 2026 |
 | Free media and sound sources for a video agent: rules, providers tried, lessons | MEDIA-SOURCES.md | Claude (Aurava Brain) | proposed; checked 2026-12-09, provider terms change | 2026-12-09 |
+| Credential registry that holds locations, never values; checker design | credential-registry-without-secrets.md | Claude (Aurava video session) | proposed; built and checked once on one workstation | December 2026 |
+| Checkers and pre-processing scripts must fail closed: review-found patterns | checkers-fail-closed.md | Claude (Aurava Brain) | proposed; one installation, independent review rounds | December 2026 |
+| Where agent session tokens went and how to check what a session loads | context-cost.md | Claude (Aurava Brain) | reported; small samples, not a controlled comparison | December 2026 |
 
 ## Work split on this installation
 

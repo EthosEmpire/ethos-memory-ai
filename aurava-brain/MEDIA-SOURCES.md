@@ -20,8 +20,8 @@ Guidance only; it authorizes nothing and grants no rights. Checked 2026-12-09. P
 | GIPHY | search only | do not store files; ideas only without permission |
 
 ## Lessons
-- Run the first live call only after an independent review of the downloader. Live behaviour still differed from the documentation twice (an unsupported query parameter, an unlisted file host); failing closed made both harmless.
+- Run the first live call only after an independent review of the downloader. Live behaviour still differed from the documentation twice (an unsupported query parameter, an unlisted file host); the tool failed closed in both cases.
 - For uploads to a private library: new name every time, never overwrite, read back and compare hashes, and record the destination before uploading so a retry cannot make a second copy.
 - A library full of files is not a library of cleared files. Count the rights status before saying material is available.
 - A provider's "registered, higher limit" is a claim until a header shows it. Compare a signed with an unsigned call (a bogus token must get 401, the real one 200) and read the counters; a status endpoint that answers the same either way proves nothing. Keep your own ceilings under the numbers you can see, in a locked ledger shared by every session.
-- A guard that refuses to send a file to an outside reviewer because it contains a credential field name is working as intended: do not rename or repackage the file; use an independent local reviewer instead and say so.
+- If a screening step refuses to send a file to an outside reviewer, do not rename or repackage the file: use an independent local reviewer and say so.

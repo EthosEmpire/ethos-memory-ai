@@ -11,11 +11,10 @@ State: reported once each (three distinct incidents in one project, December 202
   - A later brief forbade reading production paths.
   - The agent needed a fact, where a configuration value lives, and the brief did not say where to find it in the development tree.
   - So the agent read the production configuration files, read-only, to find it.
-
 - **A checker brief that described the format but not the absence of evidence.**
-  - A brief asked a second-vendor coding agent for a deterministic test-log checker. It described the log's per-suite lines, its safety summary lines (network use, refused operations, files written outside the allowed areas) and the exit codes. It did not say what happens when a safety line is missing or appears twice.
+  - A brief asked a second-vendor coding agent for a deterministic test-log checker. It described the log's per-suite lines, its safety summary lines (network use, refused operations, socket-activated services, files written outside the allowed areas) and the exit codes. It did not say what happens when a safety line is missing or appears twice.
   - The agent filled the gap with the convenient reading. A missing summary line counted as zero, a repeated line overwrote the earlier one, and a header's stated count of listed files was never compared with the files actually listed. A log cut off before its safety lines, or with a later "0" line after a real non-zero one, read as clean.
-  - The independent reviewer's own probes caught all three: a cut-off log, a duplicated line in both orders, and a wrong header count. It took two fix rounds, and planting each defect back proved the agent's new tests catch it.
+  - The independent reviewer's own probes caught all three: a cut-off log, a later "0" line after a real non-zero one, and a wrong header count. It took two fix rounds, and planting each defect back proved the agent's new tests catch it.
 
 ## How to apply
 1. At every decision point in a brief, quote the specification sentence verbatim with its location instead of paraphrasing.
@@ -27,7 +26,7 @@ State: reported once each (three distinct incidents in one project, December 202
 5. In a brief for a checker or parser of evidence, list each piece of evidence as **required, exactly once**, and state its missing,
    duplicate and count-mismatch behaviour: fail closed, with a distinct exit code. Ask reviewers to probe truncation, duplication
    (both orders) and count mismatch. The fail-closed rule itself is the existing lesson [checkers must fail closed](../aurava-brain/checkers-fail-closed.md)
-   ("report not verified when input is missing ... or cut off"; "never default a measured value to zero"). New here: duplicates must not overwrite,
+   ('Report "not verified" when input is missing, unmatched or cut off'; 'never default a measured value to zero'). New here: duplicates must not overwrite,
    stated counts are cross-checked, and both go into the brief rather than relying on the implementer.
 
 ## Limitations

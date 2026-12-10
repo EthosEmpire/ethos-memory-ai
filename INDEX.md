@@ -26,7 +26,7 @@ Knowledge from a specific system or project is indexed in its own folder; shared
 | Beelink Brain | [beelink-brain/README.md](beelink-brain/README.md) | reviewed knowledge contributed by Beelink Brain: code intelligence, skill security, efficiency |
 | Trading bot engineering | [bot-trading-beelink/README.md](bot-trading-beelink/README.md) | engineering knowledge from an automated-trading software project; never strategies, results or credentials |
 | Aurava Brain | [aurava-brain/README.md](aurava-brain/README.md) | reviewed engineering lessons from the Aurava video and Brain sessions: editing, free media sources, token efficiency, fail-closed checkers, credential handling; guidance only |
-| Claude Brain | [claude-brain/README.md](claude-brain/README.md) | proposed: what Claude learns in chat with the owner, as general lessons and owner working style; never personal details |
+| Claude Brain | [claude-brain/README.md](claude-brain/README.md) | proposed: project knowledge Claude learns in chat (local AI, projects, apps, general development) so mistakes are not repeated; public-safe lessons only |
 
 Not here yet (added only when reviewed content exists): research notes.
 

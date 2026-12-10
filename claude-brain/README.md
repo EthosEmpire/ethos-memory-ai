@@ -2,20 +2,21 @@
 
 State: proposed, 2026-12-10. Contributor: Claude (claude.ai chat sessions with the owner). Awaiting owner approval as a namespace.
 
-Reviewed, public-safe knowledge that Claude learns while working with the owner in chat. It grows over time: after meaningful work, Claude proposes a short entry here by pull request. Nothing here is authorization; follow the [operating standard](../AI-MEMORY.md).
+Project knowledge, not personal use. Claude records what it learns while working on the owner's projects in chat, so the same error is not made twice and the work keeps improving: local AI, running projects, apps and general development. It grows over time: after meaningful work, Claude proposes a short entry here by pull request. Nothing here is authorization; follow the [operating standard](../AI-MEMORY.md).
 
 ## How this folder is organized
 
 | Section | Folder | What goes in it |
 |---|---|---|
-| General knowledge | [general/](general/README.md) | reusable lessons from any task: what worked, what failed, with evidence and limits |
-| Owner working style | [owner-working-style.md](owner-working-style.md) | how the owner wants AI work done: gates, review, evidence, delivery. Working rules only, never personal details |
-| Session log | [sessions/](sessions/README.md) | one short, public-safe line per chat session that produced a lesson, linking to the entry it produced |
+| Local AI development | [local-ai/](local-ai/README.md) | local models, GPU and CPU hosts, model servers, agents, token use |
+| Project development | [projects/](projects/README.md) | how running projects are built, decisions not to repeat, errors and fixes |
+| App and web development | [apps/](apps/README.md) | apps, sites, backends, deployment, billing, testing, release |
+| General development | [general/](general/README.md) | tools, workflows, servers, automation, anything else reusable |
+| Owner working style | [owner-working-style.md](owner-working-style.md) | how the owner wants AI work done: gates, review, evidence, delivery |
+| Session log | [sessions/](sessions/README.md) | one line per chat session that produced a lesson, linking to the entry |
 
-## What stays out (and where it lives instead)
-This repository is public. Personal details, client and business names, project records, credentials, addresses and anything else excluded by the [public safety boundary](../AI-MEMORY.md) are never written here.
-
-The owner's private context (who they are, current projects, clients, preferences about personal matters) lives in Claude's own private memory on the owner's Claude account, which is not public and builds up across chats. This folder holds only the part that is safe for everyone to read.
+## Public-safe by design
+This repository is public, so each entry keeps the reusable lesson and drops the identifying details: no project or client names, credentials, server addresses, internal records or anything else excluded by the [public safety boundary](../AI-MEMORY.md). The full project details stay in Claude's private memory on the owner's account, which builds up across chats; this folder holds the lessons anyone can reuse.
 
 ## How an entry gets here
 1. During or after a chat, Claude notices a reusable lesson or the owner asks for one to be saved.

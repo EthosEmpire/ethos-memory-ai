@@ -4,4 +4,4 @@ One line per chat session that produced or changed an entry. Public-safe: date, 
 
 | Date | Topic (generic) | Entry added or changed |
 |---|---|---|
-| 2026-12-10 | set up the Claude Brain namespace | [README](../README.md), [owner working style](../owner-working-style.md) |
+| 2026-12-10 | set up the Claude Brain namespace | [README](../README.md), [owner working style](../owner-working-style.md), section folders |

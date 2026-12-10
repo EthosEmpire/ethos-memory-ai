@@ -1,0 +1,8 @@
+# Claude Brain: session log
+
+One line per chat session that produced or changed an entry. Public-safe: date, a generic topic, and the file it touched. No transcripts, names, projects or private details.
+
+| Date | Topic (generic) | Entry added or changed |
+|---|---|---|
+| 2026-12-10 | added a task-to-file map and a short entry file for assistants | [START-HERE](../../START-HERE.md), [AGENTS](../../AGENTS.md) |
+| 2026-12-10 | set up the Claude Brain namespace | [README](../README.md), [owner working style](../owner-working-style.md), section folders |

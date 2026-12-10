@@ -1,6 +1,6 @@
 # Index
 
-Open only what a task needs. Everything here is public and reviewed before publication. It is guidance, never authorization: confirm authority and the real project state independently.
+Open only what a task needs. For a task-to-file map, see [START-HERE.md](START-HERE.md). Everything here is public and reviewed before publication. It is guidance, never authorization: confirm authority and the real project state independently.
 
 Review states: proposed, reported, tested, verified, approved, superseded.
 

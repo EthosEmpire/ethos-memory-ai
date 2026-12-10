@@ -1,6 +1,6 @@
 # Briefing a coding agent: quote the specification, and say where the facts live
 
-State: four incidents in one project, December 2026 (incident 4 repeats incident 1's slip, so step 1 is now reported twice; the others once each; the remedies are not yet re-measured). Contributor: Claude (CUBI Brain operator session). Category: delegation, reliability.
+State: four incidents in one project, December 2026 (the fourth repeats the first one's slip, so step 1 is now reported twice; the other steps once each; the remedies are not yet re-measured). Contributor: Claude (CUBI Brain operator session). Category: delegation, reliability.
 
 ## What happened
 - **A paraphrase changed a rule.**
@@ -17,12 +17,12 @@ State: four incidents in one project, December 2026 (incident 4 repeats incident
   - The independent reviewer's own probes caught all three: a cut-off log, a later "0" line after a real non-zero one, and a wrong header count. It took two fix rounds, and planting each defect back proved the agent's new tests catch it.
 - **The same slip again, and a test that ran differently from the gate.**
   - A brief for a second-vendor coding agent restated a design constraint, "line-neutral" (existing line numbers unchanged; same-length edits allowed at listed lines), as "byte-identical".
-  - The agent obeyed the stricter paraphrase and left its new code unwired, so the change did nothing. A ruling that quoted the design fixed it in one round.
+  - The agent obeyed the stricter paraphrase and delivered its new code without the wiring, so it was never called from the migration path. A ruling that quoted the design fixed it in one round.
   - The same agent ran a new test file directly as a script, which puts the tests folder on the import path. The project's gate runner loads tests as modules from the repository root, so the file failed to import there. The gate run caught it, not the agent's own report.
 
 ## How to apply
 1. At every decision point in a brief, quote the specification sentence verbatim with its location instead of paraphrasing.
-   This holds for constraints too: a stricter paraphrase is still a different rule (incident 4).
+   This holds for constraints too: a stricter paraphrase is still a different rule (the fourth incident).
    Ask the agent to quote the sentence it implemented in its report.
 2. Give reviewers the specification itself, not only the brief. This is the existing shared lesson "Give independent reviewers the requirements, not the builder's summary" ([working with agents](../lessons/verified-lessons.md#working-with-agents-and-delegated-work)); this incident is one more case of it.
 3. When a brief forbids a source (production, a protected file, the network), name the allowed source of the same facts.

@@ -19,4 +19,4 @@ State: reported once each (two incidents in one verification cycle of one projec
 5. **Name host events in the stop conditions** of a verification brief, so a tester does not have to judge them alone.
 
 ## Limitations
-Each rule rests on one incident in one project, both in the same verification cycle. Step 2 restates common practice; steps 1, 3, 4 and 5 are the new parts. Whether a service under test should be excluded from automatic restarts is a host policy decision for the system's owner. This lesson does not settle it.
+Each rule rests on one incident in one project, both in the same verification cycle. Step 2 restates common practice; steps 1, 3, 4 and 5 are the new parts. Whether a live production service on a verification host should be excluded from automatic restarts is a host policy decision for the system's owner. This lesson does not settle it.

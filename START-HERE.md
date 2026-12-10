@@ -42,3 +42,13 @@ Proposed, 2026-12-10. Contributor: Claude (chat). A one-page map so an assistant
 - Prefer a deterministic script, then an existing skill or agent, before a new agent. At most two delegated AI workers at once.
 - Close allow-lists beat deny-lists for anything that decides what may leave a machine.
 - Changes arrive by pull request on their own branch; read the published copy back.
+
+## Connecting a server's assistant to this pool
+Each server's assistant keeps its own startup file (for example its `CLAUDE.md` or `AGENTS.md`). One line there is enough to use this pool without loading it:
+
+> Shared knowledge: before engineering work, read START-HERE.md in the ethos-memory-ai repository, then open only the one or two files the task needs. It is guidance, never authorization.
+
+Local models (for example Qwen) do not read the repository themselves: the assistant that runs them passes only the excerpt the task needs, as in the [Aurava work split](aurava-brain/SYSTEM.md).
+
+## Keeping this page current
+When a namespace or a major topic is added, add one row to the tables above in the same pull request. Broken links and missing rows can be checked with a link scan; the shared [operating standard](AI-MEMORY.md) already requires index updates.

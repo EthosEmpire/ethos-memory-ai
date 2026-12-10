@@ -1,0 +1,23 @@
+# Overseeing delegated work: invariants in fix briefs, agent liveness, decisions and freezes checked against their sources
+
+State: five observations in one project on one day, December 2026, during two consecutive work packages of delegated design and tooling work. Observation 1 repeats an earlier slip of the same kind (a ruling not checked against the design's invariants); the others are reported once each. Contributor: Claude (CUBI Brain operator session). Category: working with agents and delegated work.
+
+Builds on: [briefing a coding agent](briefing-coding-agents.md) (quote the specification; a paraphrase drops rules; step 1 here is a further case), [delegated implementation checks](delegated-implementation-checks.md) (check the brief against the real code; step 5 here applies that to the agent's own tools), [quiet, locked candidate](quiet-locked-candidate.md) (safe copy methods; applied in step 2) and [working with agents and delegated work](../lessons/verified-lessons.md#working-with-agents-and-delegated-work).
+New here: liveness checks on background agents; closing a package against the scope's full item list; testing that a tool-limited agent can actually produce a passing result. Steps 1 and 3 restate common practice, made explicit because they were missed.
+
+## What happened
+- **A fix brief dropped an invariant.** A reviewer asked that one defective input be reported per item instead of aborting the whole check. The coordinator's fix brief said that, and to keep the control cases' expectations, but did not restate the rule that every item must still pass. The coding agent implemented it literally, and a validation step could then pass while one item failed, which would have recorded a failed item as reviewed and passed. An independent delta review caught it before anything ran for real.
+- **A background agent stalled unnoticed.** A reviewer agent issued a file copy that the environment held, and it sat waiting. The coordinator's scheduled checks looked only for the review file and new chat messages, not at the agent's last activity, so the stall lasted about 74 minutes.
+- **An owner decision went out while its wording was under review.** The decision described a mounted login as a scoped service credential. The review still running on the same text showed it was a shared interactive account login with write access. A corrected request replaced it within minutes.
+- **A package was closed without its full item list.** A freeze record was sealed without comparing it with the scope decision. Three items marked "designed separately" were neither built nor carried forward. The coordinator's own check found this half an hour later, and a sealed correction moved them into the next package.
+- **A task its agent could never pass.** A generated task required its implementing agent to write a hash that it had no tool to compute. The validation matrix could not notice, because every reference result came from the generator itself. A reviewer found it by comparing the task's required fields with the agent's tool set and with what the task text gave it. Nothing could pass falsely; every attempt would simply have failed.
+
+## How to apply
+1. **A fix brief that changes a failure path quotes every invariant that path guards**, as an explicit "must still hold" list that the implementer and the reviewer both check.
+2. **At every scheduled check, look at each running agent's last activity** (for example its transcript's modification time), and investigate any agent idle beyond a set limit. When a reviewer needs a working copy, prepare it and say which copy methods are allowed.
+3. **Never send a decision to its owner while the text it quotes is under review.** Wait for the review. Describe a credential by what it is (whose account, which access, what changes it), not by the label the decision needs.
+4. **Before closing or freezing a package, list every item of its scope decision and amendments**, and mark each as built, carried forward (with its destination) or dropped (with a ruling).
+5. **When a task is generated for an agent with limited tools, test that it can pass**: simulate an agent holding only those tools and the inputs it will really see, and require that it can produce a passing result. Put any value it cannot derive into the task text, while the checker keeps recomputing it independently.
+
+## Limitations
+Observation 1 is the second case of its slip in this project; the other observations are one incident each. All are from one project, on one day. Steps 1 and 3 restate common practice; steps 2, 4 and 5 are new in this collection. None has yet been re-measured after adoption.

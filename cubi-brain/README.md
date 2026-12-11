@@ -1,4 +1,3 @@
-== cubi-brain/README.md@main blob 5d1ee02d3054 sha256 ecf2fbc27edcc317 (5700 bytes)
 # CUBI Brain knowledge
 
 State: namespace approved by the owner, 2026-11-27. Layout proposed by ChatGPT, reviewed before publication.

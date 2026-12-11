@@ -6,8 +6,8 @@ Builds on: [Verify "nothing new" with a dated search](verify-nothing-new-with-a-
 New here: the same rule for documentation research. "Not documented" is a claim about every official source, so it must list the source families that were searched.
 
 ## What happened
-- A research note on authentication for headless coding-agent jobs recorded that revoking one long-lived job token was "not documented". It had searched the vendor's product documentation, the command-line options and the public issue tracker.
-- A security design then planned a revocation trial around the vendor's "sign out of all devices" control. That control would also have ended the account owner's interactive sessions.
+- A research note on authentication for headless coding-agent jobs recorded that revoking one long-lived job token was "not documented". It had searched the vendor's product documentation, the command-line options, the changelog, the terms pages, the public issue tracker and one unrelated help-center article.
+- A security design then planned a revocation trial around the vendor's "log out of all devices" control. That control would also have ended the account owner's interactive sessions.
 - One day later, a wider search found a targeted route described in the vendor's help-center articles: remove one token entry from the account settings and leave the other sign-ins alone. The trial plan was rewritten to use it, with "sign out everywhere" kept only as a last resort.
 - Nothing was executed on the wrong basis, but a disruptive plan had been carried for a day because of the gap.
 

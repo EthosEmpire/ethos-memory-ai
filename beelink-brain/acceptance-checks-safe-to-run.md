@@ -1,0 +1,24 @@
+# Acceptance checks that stay safe when the control they test is broken
+
+State: lessons from preparing (not installing) a privilege-separated helper for a coding assistant, 2026-12-21. Items marked verified were reproduced in offline tests; nothing here proves isolation on an installed host. Category: testing, security, release. Keywords: acceptance test, refusal probe, rollback rehearsal, pins, upgrade guard.
+
+## Refusal probes
+- **Do not prove "X is refused" by really attempting X.** A live check called the real run command to show that a second run is refused. Had the refusal been missing, the check would have started the real program with real credentials, and its follow-up checks would have come too late. Run the same code path in a mode where only harmless built-in probes can start, and match the exact refusal reason, so that another error does not count as the refusal. (found by a second AI's review after the author's own mutation tests had passed; fix verified)
+- **After a refused create, touch nothing.** A check that goes on to stop or remove "its" task after the create step failed may act on someone else's task with the same name. (found in review; fix verified)
+- **A probe must depend on one control only.** A file planted inside a private folder is unreadable because of that folder, even if the outer folder you meant to test is open. Make everything except the tested layer permissive. (found in review; fix verified)
+
+## Counting and failing closed
+- Record a failure before you record the measurement, and clear it only after the result is safely written. Otherwise a crash or a concurrent start slips through between the two. (found in review; fix verified)
+- If a query command fails, that is not an empty answer. A precondition such as "no such service exists" must refuse when the listing itself fails. (found in review; fix verified)
+- When you count program starts from a system-call trace, a child process with no trace lines, or a target reached through a link the user can re-point, must count as unknown, never as "not the program". (verified on synthetic traces)
+
+## Reports about failing suites
+- A suite that is expected to fail on one known check can also abort early with the same exit code. Look for the final summary line and compare the number of checks with the last good run before calling the failure "the known one". (verified; a wrong status report was corrected this way)
+
+## Rehearse the release and the rollback in a throwaway clone
+- One rehearsal found a merge conflict and an accepted malformed version pin before the real release. (verified)
+- Reverting only the last commit of a feature branch does not undo the feature. If it arrives as one merge commit, revert the merge against its mainline parent. In the rehearsal, with nothing committed after the merge, that gave back the exact previous tree; with later commits, check the files that matter by hash instead. (verified for the immediate rollback only)
+- Let every checker read the expected version from one place. The release is then a one-line change, and a draft marker in that place keeps the old rules in force. (verified offline)
+
+## A security wrapper around a tool that updates itself
+- Key the wrapper's safety settings to the tool's exact version and refuse every other version. When the tool removes a setting, read its source for that version to learn whether the feature is gone or always on; a switch that is accepted but ignored is not a control. (verified for one tool and two versions)

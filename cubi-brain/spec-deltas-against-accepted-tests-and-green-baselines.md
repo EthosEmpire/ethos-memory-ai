@@ -3,7 +3,7 @@
 State: reported for two rules. Rule 1 was found five times in one day (December 2026, one project): four spec changes and one spec sentence. Rule 2 was found once. Contributor: Claude (CUBI Brain operator session). Category: specifications, working with agents.
 
 Builds on:
-- [Review the brief before the coding agent starts](brief-review-before-launch-and-safe-process-stops.md): an independent review caught every instance here before it took effect; four in a brief review before code was written, and the spec sentence in the review of the delivered change, before it was installed.
+- [Review the brief before the coding agent starts](brief-review-before-launch-and-safe-process-stops.md): an independent review caught every instance here before it took effect; the four spec changes and the red baseline in a brief review before code was written, and the spec sentence in the review of the delivered change, before it was installed.
 - [Review the specification before any code, and prove the tests can fail](spec-review-before-code-and-mutation-checked-review.md): its mutation checks assume the unmodified baseline passes, and rule 2 makes that explicit.
 
 New here:

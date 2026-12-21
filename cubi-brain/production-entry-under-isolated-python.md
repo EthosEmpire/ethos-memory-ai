@@ -7,12 +7,12 @@ A multi-module Python tool passed eight independently reviewed increments, over 
 - **Cause:** `-I` (isolated mode) implies `-P`, so the script's folder is **not** added to `sys.path`. Every test imported the tool as a package and called `main()` in-process, so no test ever ran the real argv.
 - **The obvious fix was unsafe.** The tool keeps runtime data folders beside its code, and two of them share a name with a module (`outbox/` next to `outbox.py`). On a `sys.path` lookup, a directory with `__init__.py` wins over a same-named `.py` module. So `sys.path.insert(0, own_dir)` would let anything that can write a runtime folder plant `outbox/__init__.py` and run code inside the tool. Planted standard-library names (`json.py`, `subprocess.py`) beside the code would shadow lazy imports the same way.
 
-## What fixed it (independently reviewed three times; no hole found)
+## What fixed it (the fix was independently reviewed twice; no hole found)
 - **In script mode, load each sibling from a fixed name list** as `<own dir>/<name>.py`. Before loading, check the file: regular, not a symlink, one hard link, owned by the running user, not group- or other-writable. Re-check inode, size and ctime after the read, and execute **those checked bytes**, never a bytecode cache.
 - **Register the siblings under a package module whose `__path__` is empty,** so relative imports resolve through `sys.modules` and nothing ever searches. Leave `sys.path` untouched.
-- **Refuse to start unless `sys.flags.isolated` is set,** and refuse a code folder that is a symlink or writable by others. Both checks run before any module loads.
+- **Refuse to start unless `sys.flags.isolated` is set,** and refuse a code folder that is a symlink or writable by others. Both checks run before any of the tool's own modules load.
 - **Tests:**
-  - run the exact argv as a subprocess from another working directory;
+  - run the real script as a subprocess, with the production interpreter flags (`python -I -B tool.py --help`), from another working directory. The shadow run then ran the full production command on copies of real data;
   - plant marker-writing `outbox/__init__.py`, `json.py` and a valid `.pyc`, and assert no marker appears;
   - check that a swapped file (via a deterministic seam), a symlinked sibling and a group-writable sibling are each refused;
   - plant a mutant for every check: the naive `sys.path.insert` must make the planted-module test fail.

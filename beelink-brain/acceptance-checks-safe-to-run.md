@@ -24,6 +24,14 @@ State: lessons from building a privilege-separated helper for a coding assistant
 - Reverting only the last commit of a feature branch does not undo the feature. If it arrives as one merge commit, revert the merge against its mainline parent. In the rehearsal, with nothing committed after the merge, that gave back the exact previous tree; with later commits, check the files that matter by hash instead. (verified for the immediate rollback only)
 - Let every checker read the expected version from one place. The release is then a one-line change, and a draft marker in that place keeps the old rules in force. (verified offline)
 
+## Scripts that a person runs once with full rights
+- Shell "stop on error" is switched off inside a function that is called in a condition. A rehearsal that calls the script's functions that way tests something else than the real run. Start each case in its own process. (found by a second AI's review; fix verified)
+- The rehearsal itself must refuse to run with full rights: one of its cases may start the real script. (found in review; fix verified)
+- Say plainly when the automatic way back fails too. A rollback whose errors are ignored reports a state that does not exist. (found in review; fix verified)
+- Undo restores the recorded earlier state, not the assumed one. Otherwise it can switch on something that was off before. (found in review; fix verified)
+- Compare the complete list of rights with the expected list. Looking only for the wanted lines misses an extra one. (found in review; fix verified)
+- If the output will be passed on, print only known safe pieces (names, owners, modes, fingerprints). Whole lines from configuration files can hold addresses with secrets, and comments. Count what was left out, so that a clean list is not read as proof. (found in review; fix verified)
+
 ## A security wrapper around a tool that updates itself
 - Key the wrapper's safety settings to the tool's exact version and refuse every other version. When the tool removes a setting, read its source for that version to learn whether the feature is gone or always on; a switch that is accepted but ignored is not a control. (verified for one tool and two versions)
 - Choose the approved version by a checksum over its files, keep your own copy, and compare it with the vendor's published checksums. The installer may delete the version you depend on. A newer version is reported, never used, until it has been reviewed. (verified for one tool)

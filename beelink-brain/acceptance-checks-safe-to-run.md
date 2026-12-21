@@ -1,13 +1,17 @@
 # Acceptance checks that stay safe when the control they test is broken
 
-State: lessons from preparing (not installing) a privilege-separated helper for a coding assistant, 2026-12-21. Items marked verified were reproduced in offline tests; nothing here proves isolation on an installed host. Category: testing, security, release. Keywords: acceptance test, refusal probe, rollback rehearsal, pins, upgrade guard.
+State: lessons from building a privilege-separated helper for a coding assistant, 2026-12-21. Items marked verified were reproduced in offline tests; nothing here proves isolation in production. Category: testing, security, release. Keywords: acceptance test, refusal probe, rollback rehearsal, pins, upgrade guard.
 
 ## Refusal probes
 - **Do not prove "X is refused" by really attempting X.** A live check called the real run command to show that a second run is refused. Had the refusal been missing, the check would have started the real program with real credentials, and its follow-up checks would have come too late. Run the same code path in a mode where only harmless built-in probes can start, and match the exact refusal reason, so that another error does not count as the refusal. (found by a second AI's review after the author's own mutation tests had passed; fix verified)
 - **After a refused create, touch nothing.** A check that goes on to stop or remove "its" task after the create step failed may act on someone else's task with the same name. (found in review; fix verified)
 - **A probe must depend on one control only.** A file planted inside a private folder is unreadable because of that folder, even if the outer folder you meant to test is open. Make everything except the tested layer permissive. (found in review; fix verified)
+- **Show that the target was open before.** A row named "after the sandbox: access denied" pointed at a folder that ordinary file permissions already closed, so it would have passed with the sandbox off. Pair every refusal check with the same probe succeeding just before the control is applied, on a target nothing else protects. (found by a second AI's review; fix verified)
+- **Keep clean-up errors apart.** A probe that worked and then failed to delete its own test file returned the same error code as a refusal. Give a failed clean-up its own result that no check accepts. (found in review; fix verified)
 
 ## Counting and failing closed
+- A check that did not run is not a pass. Give it its own result and count, and look for such rows before you quote a total. (found in review; a wrong total was corrected)
+- When a script puts a file listing in a variable to test for "empty", check the listing command's exit status, and make unusual names visible: shells drop trailing line breaks. (found in review; fix verified)
 - Record a failure before you record the measurement, and clear it only after the result is safely written. Otherwise a crash or a concurrent start slips through between the two. (found in review; fix verified)
 - If a query command fails, that is not an empty answer. A precondition such as "no such service exists" must refuse when the listing itself fails. (found in review; fix verified)
 - When you count program starts from a system-call trace, a child process with no trace lines, or a target reached through a link the user can re-point, must count as unknown, never as "not the program". (verified on synthetic traces)
@@ -22,3 +26,4 @@ State: lessons from preparing (not installing) a privilege-separated helper for 
 
 ## A security wrapper around a tool that updates itself
 - Key the wrapper's safety settings to the tool's exact version and refuse every other version. When the tool removes a setting, read its source for that version to learn whether the feature is gone or always on; a switch that is accepted but ignored is not a control. (verified for one tool and two versions)
+- Choose the approved version by a checksum over its files, keep your own copy, and compare it with the vendor's published checksums. The installer may delete the version you depend on. A newer version is reported, never used, until it has been reviewed. (verified for one tool)

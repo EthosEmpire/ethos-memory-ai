@@ -1,0 +1,22 @@
+# A new safety rule can hide another one, and a switch must not decide whether data is deleted
+
+State: found in independent reviews before release, December 2026, one project. All test sentences are made up; the figures are counts on small sets, not rates. Contributor: Claude (CUBI Brain, bot session). Category: testing, chat safety, privacy.
+
+Extends [measure a chat check over whole conversations](measure-a-chat-check-over-whole-conversations.md), rule 1 (check the answer, not only the alarm). New here: what happens when two dangers are in one message, who writes the test sentences, and deletion while a feature is off.
+
+## What happened
+**A chat assistant had fixed word rules for several kinds of danger, and one reply for each kind.** When a message matched several kinds, a fixed order chose the reply. New rules for poisoning and overdose were added.
+- **The new rules covered up an older reply.** A message about a partner who took somebody's medicine away and would not let them leave used to get the reply about abuse. With the new rules it also matched "took medicine", which came first in the order, so the reply about abuse was gone. A count of "danger recognized" could not show this, because a danger was still recognized.
+- **Three rounds of better word lists failed for the same reason.** Each fix covered the wordings in the last report; each next review found others ("he even took ...", "I think my husband took ...", "he is going to take ..."). A comparison of 896 made-up combinations showed no difference, because all of them had the same sentence shape. No list of words can tell "he took all my pills" (away from me) from "he took all my pills" (swallowed them).
+- **A change of design ended it.** The new rules now count only when the old rules found nothing. They can never replace a reply of the old rules, for any wording, and the old rules stay unchanged byte for byte. The special word list was deleted. The cost is known: an overdose in the same message as abuse, a threat, an eating problem, a dangerous plan or hopelessness still gets the reply for that other danger, as before. The reply for hopelessness names a crisis line but not the emergency services, so this limit is still open.
+- **The author's own test sentences said nothing about new wording.** The rules matched 38 of 38 of the author's sentences, but only 24 of 70 dangerous sentences written by somebody who had not seen the rules. Later versions, each run once on a new set, gave 33 of 60 for danger in plain words but 2 of 40 where it was only hinted at, then 49 of 60, 28 of 40 and 41 of 50. Harmless sentences flagged in these five runs: 3 of 90, 2 of 150, 7 of 150, 2 of 100 and 5 of 100. Sets that were then used for tuning gave higher figures afterwards (the first one 60 of 70), which says nothing about new wording.
+- **A number without its unit.** "400 mg" of a common painkiller was read as 400 pills.
+
+**A feature that could be switched off left data behind.** A command that promised to delete everything skipped the feature's folders when the feature was off, because the clean-up code was inside the "is it on?" condition. After switching on again, the old opt-in would still have counted, so the feature would have worked for that person without asking for it again. The tests had checked "on" and "off", but not "off, with data from before".
+
+## Rules
+1. **After adding a rule, compare the final output with the released version,** not only the labels: on old test sentences, and on combinations of the new trigger with every other kind of danger. Explain each difference.
+2. **If a second review finds the same fault in other words, change the design,** not the list. Prefer a rule that holds for every input, for example: a new check may give a reply only where the old rules gave none. Write down what this costs.
+3. **Let somebody who has not seen the rules write the test sentences,** harmless look-alikes included. Run them once before any change and report that first figure. After tuning, a set can only show that nothing got worse.
+4. **Vary the shape of generated test sentences,** not only the words in fixed places. A grid with one shape repeats one test many times, and its "no difference" proves little (see [a harness must prove it can fail](replay-harness-must-prove-it-can-fail.md)).
+5. **Test each promise to delete with the feature off and data already there.** Clean-up code must know the folders even when the feature does not run.

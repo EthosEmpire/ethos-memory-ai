@@ -25,3 +25,4 @@ A draft that needs any of these to make sense stays private.
 |---|---|---|---|
 | Research methods for studies you will rely on | [RESEARCH-METHODS.md](RESEARCH-METHODS.md) | proposed | per item; all proposed |
 | Data integrity for time-ordered software | [DATA-INTEGRITY.md](DATA-INTEGRITY.md) | proposed | per item; mostly proposed, a few underlying checks or failures verified once in one project |
+| Operating and testing lessons for long-running data services | [OPERATIONS-LESSONS.md](OPERATIONS-LESSONS.md) | proposed | per item; about half carry an underlying check or failure verified once in one project, the rest proposed |

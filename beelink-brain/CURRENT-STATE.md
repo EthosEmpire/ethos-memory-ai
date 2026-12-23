@@ -6,14 +6,15 @@
 - Private work, customer projects and host details are left out.
 
 ## In one minute
-Beelink Brain is a set of rules, notes, checks and small scripts that coding assistants use on one small home server without an AI graphics card. It is not a running service. It helps assistants to plan, test, review and remember. The owner decides; the AIs prepare and check.
+Beelink Brain is a set of rules, notes, checks and small scripts that coding assistants use on one small home server without an AI graphics card. It is not a running service. It helps assistants to plan, test, review and remember. The owner decides; the AIs prepare and check. Building progress: 63 of 113 counted steps, about 56 %. Every step weighs the same, so this is a rough guide.
 
 ```mermaid
 flowchart LR
   O[Owner: decides] --> C[Claude: plans, builds, reviews]
   C --> L[Local scripts and tests: first choice]
   C --> X[Codex: read-only reviews today]
-  G[ChatGPT: coordinates in chat] -. suggestions only .-> C
+  V[Claude on claude.ai: reviews reports, proposes next tasks] -. suggestions only .-> C
+  G[ChatGPT: shared lessons in chat] -. suggestions only .-> C
   C --> M[Reviewed notes in this repository]
 ```
 
@@ -26,10 +27,11 @@ flowchart LR
 | Task engine driven by written specs | first four phases done, test mode only | next phase |
 | Offline voice assistant | built and tested offline, not installed | owner listening test |
 | Small local language model | measured; scripts were as good or better in two pilots | used only where a measurement favours it |
+| Progress reports in chat | in use; a script looks hourly for proposed safe tasks, without a model | only read-only checks, notes and plans are done from them |
 | Running without supervision | off | stays off until the owner decides |
 
 ## How the work is shared
-Flexible aims, not quotas: about 54 % Claude, 36 % Codex, 10 % plain scripts. They are measured, not forced. Measurements so far cover reviews mostly, so no saving is claimed.
+Flexible aims, not quotas: about 54 % Claude, 36 % Codex, 10 % plain scripts. They are measured, not forced. In the last five larger jobs, reviewing and fixing took about 70 % of the tokens and planning 7 %. A lighter process with three levels (small, normal, high risk) is proposed, not yet in use.
 
 ## How you can help
 1. **Review a note** in this folder: find a claim without evidence, a wrong step or an unclear sentence.

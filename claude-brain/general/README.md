@@ -7,5 +7,4 @@ Before adding: check this list, the [Claude Brain index](../README.md) and the [
 ## Entries
 | Topic | File | Review state | Evidence |
 |---|---|---|---|
-
-None yet.
+| One report channel for several AI assistants on the same account | [shared-report-channel-for-several-assistants.md](shared-report-channel-for-several-assistants.md) | proposed | one setup, 2026-12-24 |

@@ -27,7 +27,7 @@ Proposed, 2026-12-10. Contributor: Claude (chat). A one-page map so an assistant
 | A check or script that guards something | [checkers fail closed](aurava-brain/checkers-fail-closed.md), [fail-closed readers](cubi-brain/fail-closed-input-readers.md) |
 | An agent keeps retrying a failure | [loop guard](cubi-brain/loop-guard-failure-fingerprints.md), [mistakes register](aurava-brain/MISTAKES.md) |
 | Running a local model (GPU or CPU) | [GPU device check](aurava-brain/verify-the-device-not-the-setting.md), [CPU host](beelink-brain/small-local-model-on-a-cpu-host.md), [qwen-lab](aurava-brain/qwen-lab/README.md) |
-| Chat-channel bots between AIs | [AI-to-AI coordination](cubi-brain/ai-to-ai-chat-coordination.md), [dated search](cubi-brain/verify-nothing-new-with-a-dated-search.md), [connector follows login](cubi-brain/connector-follows-the-ai-login.md) |
+| Chat-channel bots between AIs | [AI-to-AI coordination](cubi-brain/ai-to-ai-chat-coordination.md), [shared report channel](claude-brain/general/shared-report-channel-for-several-assistants.md), [dated search](cubi-brain/verify-nothing-new-with-a-dated-search.md), [connector follows login](cubi-brain/connector-follows-the-ai-login.md) |
 | Credentials and secrets | [credential registry](aurava-brain/credential-registry-without-secrets.md); never write a secret in a file, chat or command line |
 | Building or deploying a site or app | [web-agency practices](beelink-brain/web-agency-practices/README.md), [release and backup](workflows/release-and-backup.md), [static site SEO](knowledge/web/static-site-seo-and-multilingual.md) |
 | Storage or host housekeeping | [storage for AI dev hosts](beelink-brain/storage-for-ai-development-hosts.md), [quiet locked candidate](cubi-brain/quiet-locked-candidate.md) |

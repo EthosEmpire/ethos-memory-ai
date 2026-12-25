@@ -34,8 +34,8 @@ flowchart LR
 ## Does it help? Not proven yet
 - Baseline from seven recent jobs, middle values: 3.1 million cost-weighted tokens, two rounds of fixes, one message from the owner.
 - None of these jobs was also done without Brain's notes and process, so the numbers show what work costs, not that Brain helps.
-- A fair test is planned, not started: four small jobs, each done twice in fresh sessions, with and without the notes, in changing order, with the pass line fixed before the first run.
-- Plans that wait for the owner: this test, and separating projects.
+- The owner approved a fair test on 25 December, not started: four small jobs, each done twice in fresh sessions, with and without the notes, in changing order, with the pass line fixed before the first run.
+- Plans that wait for the owner: separating projects.
 - On trial for five jobs: a lighter process with three levels of checks. High-risk work keeps every check.
 
 ## How the work is shared

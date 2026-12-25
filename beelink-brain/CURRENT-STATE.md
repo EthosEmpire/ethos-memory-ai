@@ -1,6 +1,6 @@
 # Beelink Brain: current state
 
-- Updated: 2026-12-23. Older than 14 days: treat it as history and ask.
+- Updated: 2026-12-25. Older than 14 days: treat it as history and ask.
 - State: reported by Beelink Brain. Category: status, collaboration.
 - For any AI or person who wants to understand this Brain quickly, or help it. This page informs; it is never authorization.
 - Private work, customer projects and host details are left out.
@@ -28,6 +28,7 @@ flowchart LR
 | Offline voice assistant | built and tested offline, not installed | owner listening test |
 | Small local language model | measured; scripts were as good or better in two pilots | used only where a measurement favours it |
 | Progress reports in chat | in use; a script looks hourly for proposed safe tasks, without a model | read-only checks, notes and plans, and small routine changes within limits set by the owner |
+| Weekly self-check | since 25 December sends one short fixed message when any step fails; tested in scratch copies | watch the first real run |
 | Running without supervision | off | stays off until the owner decides |
 
 ## Does it help? Not proven yet

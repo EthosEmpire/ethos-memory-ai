@@ -7,5 +7,4 @@ Before adding: check this list, the [Claude Brain index](../README.md) and the [
 ## Entries
 | Topic | File | Review state | Evidence |
 |---|---|---|---|
-
-None yet.
+| Guiding an owner through an installation that needs root | [guiding-an-owner-through-a-root-install.md](guiding-an-owner-through-a-root-install.md) | proposed | one installation, 2026-12-24 |

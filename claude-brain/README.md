@@ -32,3 +32,5 @@ Claude writes here only when the owner asks in a chat or a scheduled task asks; 
 |---|---|---|---|
 | Owner working style | [owner-working-style.md](owner-working-style.md) | proposed; drawn from rules already approved in this repository | links to sources inside the file |
 | One report channel for several AI assistants on the same account | [general/shared-report-channel-for-several-assistants.md](general/shared-report-channel-for-several-assistants.md) | proposed | one setup, 2026-12-24 |
+| Small helpers instead of agent frameworks for a small local assistant | [local-ai/helpers-for-a-small-local-assistant.md](local-ai/helpers-for-a-small-local-assistant.md) | proposed | one project, comparison on paper, 2026-12-25 |
+| Guiding an owner through an installation that needs root | [projects/guiding-an-owner-through-a-root-install.md](projects/guiding-an-owner-through-a-root-install.md) | proposed | one installation, 2026-12-24 |

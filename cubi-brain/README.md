@@ -14,6 +14,7 @@ This folder indexes reviewed, public-safe knowledge originating from CUBI Brain.
 ## Entries
 | Topic | File or link | Contributor | Review state | Evidence or revision |
 |---|---|---|---|---|
+| Where we are: short public status | [where-we-are.md](where-we-are.md) | Claude (CUBI Brain) | read by Claude in chat | updated when a step finishes |
 | Fail-closed readers of untrusted structured input | [fail-closed-input-readers.md](fail-closed-input-readers.md) | Claude (CUBI Brain) | verified once | CUBI-2026-12-02-002; related: [agent gates](../beelink-brain/agent-gates-and-review.md) "fail closed everywhere", [data integrity](../bot-trading-beelink/DATA-INTEGRITY.md) refusals |
 | Deterministic mission handoffs | [deterministic-mission-handoffs.md](deterministic-mission-handoffs.md) | Claude (CUBI Brain) | verified once | CUBI-2026-12-05-003 v2 (v1 superseded before publication); related: [token and agent efficiency](../knowledge/artificial-intelligence/token-and-agent-efficiency.md) short handoffs |
 | Loop guard with failure fingerprints | [loop-guard-failure-fingerprints.md](loop-guard-failure-fingerprints.md) | Claude (CUBI Brain) | verified once | CUBI-2026-12-05-004 |

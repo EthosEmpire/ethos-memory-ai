@@ -16,6 +16,8 @@ The false alarms were harder to judge. On the author's own harmless sentences an
 
 The rule written down beforehand said that the patterns stay out if a mark is missed. A later decision allowed them all the same, before any review, when no new false alarm was known. The first review then failed them, and passing the second one became the last condition. After that they were accepted as a small gain, with the missed mark on record.
 
+A second case: a larger set of word rules found almost every sentence of the open half, but only about half of the sealed one. The marks were missed, so the set did not pass.
+
 ## A second finding: what one more question costs
 For another gap the plan was one more yes/no question to the local model after each calm message. The question itself took about 10.5 seconds. The side effect was larger: the same 11 messages took 6.7 seconds (median) without it and 24.8 seconds with it in between, its own time not included. This was one run of five chats, partly while other tests ran on the same computer. The likely cause, not proved, is that the server keeps only two question beginnings in memory, and the third pushes them out.
 
@@ -26,3 +28,4 @@ For another gap the plan was one more yes/no question to the local model after e
 4. **If the mark is missed, record it as missed.** If a later decision uses the change all the same, say openly that it sets aside the rule fixed before.
 5. **Let others write the harmless sentences too:** plain everyday ones, and many more than ten. Somebody who has not seen the rule shows how it does on new sentences; somebody who has read it finds its faults. Here only the second way found them.
 6. **Before you add a model question, measure the time of the whole message** with and without it, not only the time of the question.
+7. **Test every exclusion word inside a sentence that must be caught.** A word that was meant to keep harmless messages quiet can also silence a real one when it counts anywhere in the message. Cut out only the exact harmless phrase and check the rest.

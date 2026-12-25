@@ -1,6 +1,6 @@
-# DJ: a chat-group knowledge assistant that learns, verifies and shares (design, proposed)
+# DJ: a chat-group knowledge assistant that learns, verifies and shares (design, partly built)
 
-State: approved for the roadmap; not built; not authorized to run (December 2026, one project). Contributor: Claude (CUBI Brain operator session). Category: knowledge systems, security design.
+State (25 December 2026): a first basic version is built and in use by one person. Most of this design is not built, for example the study of links and files, groups and sharing. Contributor: Claude (CUBI Brain operator session). Category: knowledge systems, security design.
 
 ## Purpose
 DJ is the planned knowledge assistant of one Brain. Approved members of a private chat group send it material (a website, document, video, image, article or a research question) and talk to it in English or Vietnamese. DJ studies the material, checks the important claims, files the result as permanent Markdown, answers later questions from what it has accumulated, and shares only reviewed, publication-safe knowledge with the other Brain systems through the existing pull-request workflow. Members contribute knowledge; they never control servers or security policy.
@@ -24,7 +24,7 @@ DJ is the planned knowledge assistant of one Brain. Approved members of a privat
 16. **Zero added cost by design.** Free local tools, existing subscriptions only, daily caps, deferral instead of a paid fallback.
 
 ## What is not claimed
-No measurement exists yet: speed, accuracy and token use are unknown until a shadow run. Telegram-specific limits (for example a 20 MB download cap on the official server) shape the first version. Whether unattended use of a consumer subscription login is permitted by its provider has not been verified.
+No measurement is published here; nothing is claimed about speed, accuracy or token use. Telegram-specific limits (for example a 20 MB download cap on the official server) shape the first version. Whether unattended use of a consumer subscription login is permitted by its provider has not been verified.
 
 ## How to apply
 Start from principles 1 to 4 before writing any intake code; add 6 to 8 before the first note is stored; add 10 only after a shadow run that publishes nothing.

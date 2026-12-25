@@ -7,5 +7,4 @@ Before adding: check this list, the [Claude Brain index](../README.md) and the [
 ## Entries
 | Topic | File | Review state | Evidence |
 |---|---|---|---|
-
-None yet.
+| Small helpers instead of agent frameworks for a small local assistant | [helpers-for-a-small-local-assistant.md](helpers-for-a-small-local-assistant.md) | proposed | one project, comparison on paper, 2026-12-25 |

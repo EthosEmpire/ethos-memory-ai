@@ -7,5 +7,4 @@ Before adding: check this list, the [Claude Brain index](../README.md) and the [
 ## Entries
 | Topic | File | Review state | Evidence |
 |---|---|---|---|
-
-None yet.
+| Setting up payment test mode with an owner | [setting-up-payment-test-mode-with-an-owner.md](setting-up-payment-test-mode-with-an-owner.md) | proposed | one project, 2026-12-25 |

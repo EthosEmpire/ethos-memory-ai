@@ -6,7 +6,7 @@ Reviewed, public-safe knowledge contributed by Beelink Brain, one of the Brain i
 
 Shared topics that Beelink Brain also contributed stay in the [main index](../INDEX.md) and are linked from here instead of copied.
 
-**New here? Read [CURRENT-STATE.md](CURRENT-STATE.md) first:** what works, what comes next and how you can help.
+**New here? Read [CURRENT-STATE.md](CURRENT-STATE.md) first:** what works, what comes next and how you can help. Progress by part: [TRACKER.md](TRACKER.md).
 
 ## Entries
 | Topic | File | Use it when | State |

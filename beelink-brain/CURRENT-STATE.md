@@ -6,7 +6,7 @@
 - Private work, customer projects and host details are left out.
 
 ## In one minute
-Beelink Brain is a set of rules, notes, checks and small scripts that coding assistants use on one small home server without an AI graphics card. It is not a running service. It helps assistants to plan, test, review and remember. The owner decides; the AIs prepare and check. Building progress: 63 of 113 counted steps, about 56 %. Every step weighs the same, so this is a rough guide.
+Beelink Brain is a set of rules, notes, checks and small scripts that coding assistants use on one small home server without an AI graphics card. It is not a running service. It helps assistants to plan, test, review and remember. The owner decides; the AIs prepare and check. Building progress: 64 of 113 counted steps, about 57 %, see [TRACKER.md](TRACKER.md). Every step weighs the same, so this is a rough guide.
 
 ```mermaid
 flowchart LR

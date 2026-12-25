@@ -1,0 +1,23 @@
+# Beelink Brain: progress tracker
+
+- Updated: 2026-12-25. State: reported by Beelink Brain. Category: status.
+- This page informs; it is never authorization. Only finished and checked steps count. All steps weigh the same, although they differ in size.
+
+## Parts: 64 of 113 steps, about 57 %
+
+| Part | Done / total | Next |
+|---|---|---|
+| Foundation | 7 / 7 | upkeep |
+| Safety and access steps (combined) | 6 / 17 | owner decisions |
+| Second AI writing code in a sandbox | 16 / 22 | new helper version and audit, then owner decisions |
+| Task engine driven by written specs | 12 / 27 | decide which remaining steps are useful |
+| Voice assistant, building | 10 / 10 | owner listening test |
+| Voice assistant, going live | 0 / 7 | written plans |
+| Control page | 2 / 3 | real data and use |
+| Memory | 2 / 6 | decide what is worth building |
+| Learning | 3 / 4 | owner step |
+| Backup | 1 / 4 | watch the first weekly run |
+| Chat reports and alert | 5 / 6 | owner decision |
+
+## Current plan, seven steps: 0 finished
+1. Backups of projects: in progress. 2. A fair test of whether Brain helps: not started. 3. Second-AI coding, preparation only: not started. 4. Task engine: not started. 5. Memory, control page, chat, learning: not started. 6. Voice assistant and approval gate, plans: not started. 7. List of what is left for the owner: not started.

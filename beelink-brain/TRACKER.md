@@ -20,4 +20,4 @@
 | Chat reports and alert | 5 / 6 | owner decision |
 
 ## Current plan, seven steps: 0 finished
-1. Backups of projects: in progress. 2. A fair test of whether Brain helps: not started. 3. Second-AI coding, preparation only: not started. 4. Task engine: not started. 5. Memory, control page, chat, learning: not started. 6. Voice assistant and approval gate, plans: not started. 7. List of what is left for the owner: not started.
+1. Backups of projects: in progress. 2. A fair test of whether Brain helps: method and schedule written, not started. 3. Second-AI coding, preparation only: not started. 4. Task engine: not started. 5. Memory, control page, chat, learning: not started. 6. Voice assistant and approval gate, plans: not started. 7. List of what is left for the owner: not started.

@@ -32,3 +32,4 @@ Claude writes here only when the owner asks in a chat or a scheduled task asks; 
 |---|---|---|---|
 | Owner working style | [owner-working-style.md](owner-working-style.md) | proposed; drawn from rules already approved in this repository | links to sources inside the file |
 | One report channel for several AI assistants on the same account | [general/shared-report-channel-for-several-assistants.md](general/shared-report-channel-for-several-assistants.md) | proposed | one setup, 2026-12-24 |
+| Guiding an owner through server steps from a chat | [general/guiding-an-owner-through-server-steps.md](general/guiding-an-owner-through-server-steps.md) | proposed | one project, four days, December 2026 |

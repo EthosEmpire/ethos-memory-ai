@@ -12,12 +12,12 @@
 | Second AI writing code in a sandbox | 16 / 22 | new helper version and audit, then owner decisions |
 | Task engine driven by written specs | 12 / 27 | the second AI's review, then count three merged steps |
 | Voice assistant, building | 10 / 10 | owner listening test |
-| Voice assistant, going live | 0 / 7 | written plans |
+| Voice assistant, going live | 0 / 7 | owner decisions on the written plans |
 | Control page | 2 / 3 | real data and use |
 | Memory | 2 / 6 | decide what is worth building |
 | Learning | 3 / 4 | owner step |
 | Backup | 1 / 4 | watch the first weekly run |
 | Chat reports and alert | 5 / 6 | owner decision |
 
-## Current plan, seven steps: 0 finished
-1. Backups of projects: in progress. 2. A fair test of whether Brain helps: the two-command check passed; the test script is reviewed and waits for the owner's trial run; no test run yet. 3. Second-AI coding, preparation only: in progress; plan written, new helper version and audit still to do. 4. Task engine: measurement, checking and recovery steps are merged in test mode, not counted until the second AI reviews them. 5. Memory, control page, chat, learning: in progress; sorted, nothing to build now, owner decisions open. 6. Voice assistant and approval gate: in progress; plans written, listening samples still to make. 7. List of what is left for the owner: in progress; list written, advice still to add.
+## Current plan, seven steps: 2 finished
+1. Backups of projects: in progress. 2. A fair test of whether Brain helps: the two-command check passed; the test script is reviewed and waits for the owner's trial run; no test run yet. 3. Second-AI coding, preparation only: in progress; plan and new helper version written, audit in progress, not installed. 4. Task engine: measurement, checking and recovery steps are merged in test mode, not counted until the second AI reviews them. 5. Memory, control page, chat, learning: in progress; sorted, nothing to build now, owner decisions open. 6. Voice assistant and approval gate: finished (listening samples and written plans; installing waits for the owner). 7. List of what is left for the owner, with advice: finished.

@@ -24,7 +24,7 @@ flowchart LR
 | Rules, lessons and searchable notes | in use | keep correcting old notes |
 | Second review by another AI, read-only | works; paused at times when the plan limit is reached | no paid fallback |
 | Closed sandbox where Codex can write code | built and tested with built-in probes; no real run approved | owner decisions, then one small supervised task |
-| Task engine driven by written specs | first four phases done, test mode only | next phase |
+| Task engine driven by written specs | first four phases done; three later steps merged, not yet counted; test mode only | review by the second AI |
 | Offline voice assistant | built and tested offline, not installed | owner listening test |
 | Small local language model | measured; scripts were as good or better in two pilots | used only where a measurement favours it |
 | Progress reports in chat | in use; a script looks hourly for proposed safe tasks, without a model | read-only checks, notes and plans, and small routine changes within limits set by the owner |
@@ -34,7 +34,7 @@ flowchart LR
 ## Does it help? Not proven yet
 - Baseline from seven recent jobs, middle values: 3.1 million cost-weighted tokens, two rounds of fixes, one message from the owner.
 - None of these jobs was also done without Brain's notes and process, so the numbers show what work costs, not that Brain helps.
-- The owner approved a fair test on 25 December, not started: four small jobs, each done twice in fresh sessions, with and without the notes, in changing order, with the pass line fixed before the first run.
+- The owner approved a fair test on 25 December. Its script is reviewed and waits for the owner's trial run; no test run yet. The plan: four small jobs, each done twice in fresh sessions, with and without the notes, in changing order, with the pass line fixed before the first run.
 - Plans that wait for the owner: separating projects.
 - On trial for five jobs: a lighter process with three levels of checks. High-risk work keeps every check.
 

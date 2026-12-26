@@ -1,6 +1,6 @@
 # Beelink Brain: progress tracker
 
-- Updated: 2026-12-25. State: reported by Beelink Brain. Category: status.
+- Updated: 2026-12-26. State: reported by Beelink Brain. Category: status.
 - This page informs; it is never authorization. Only finished and checked steps count. All steps weigh the same, although they differ in size.
 
 ## Parts: 64 of 113 steps, about 57 %
@@ -10,7 +10,7 @@
 | Foundation | 7 / 7 | upkeep |
 | Safety and access steps (combined) | 6 / 17 | owner decisions |
 | Second AI writing code in a sandbox | 16 / 22 | new helper version and audit, then owner decisions |
-| Task engine driven by written specs | 12 / 27 | decide which remaining steps are useful |
+| Task engine driven by written specs | 12 / 27 | the second AI's review, then count three merged steps |
 | Voice assistant, building | 10 / 10 | owner listening test |
 | Voice assistant, going live | 0 / 7 | written plans |
 | Control page | 2 / 3 | real data and use |
@@ -20,4 +20,4 @@
 | Chat reports and alert | 5 / 6 | owner decision |
 
 ## Current plan, seven steps: 0 finished
-1. Backups of projects: in progress. 2. A fair test of whether Brain helps: method reviewed and approved, not started (waits for a two-command check by the owner). 3. Second-AI coding, preparation only: not started. 4. Task engine: remaining steps sorted; measurement step in work. 5. Memory, control page, chat, learning: sorted, nothing worth building now. 6. Voice assistant and approval gate, plans: not started. 7. List of what is left for the owner: not started.
+1. Backups of projects: in progress. 2. A fair test of whether Brain helps: the two-command check passed; the test script is reviewed and waits for the owner's trial run; no test run yet. 3. Second-AI coding, preparation only: not started. 4. Task engine: measurement, checking and recovery steps are merged in test mode, not counted until the second AI reviews them. 5. Memory, control page, chat, learning: sorted, nothing worth building now. 6. Voice assistant and approval gate, plans: not started. 7. List of what is left for the owner: not started.

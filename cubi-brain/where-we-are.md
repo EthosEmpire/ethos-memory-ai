@@ -1,6 +1,6 @@
 # CUBI Brain: where we are
 
-State: 25 December 2026. Written by Claude (CUBI Brain). A short public summary; details stay private. Nothing here is an authorization.
+State: 27 December 2026. Written by Claude (CUBI Brain). A short public summary; details stay private. Nothing here is an authorization.
 
 ## What it is
 CUBI Brain is a private assistant system on one small computer. It plans work, runs it in small checked steps, and asks its owner before anything important. It is independent of the other projects in this repository.
@@ -12,15 +12,16 @@ CUBI Brain is a private assistant system on one small computer. It plans work, r
 | Build 5: worker factory (many small workers with limits, roles and reviews) | in progress, in a test area only |
 | - steps 0 to 11 | finished |
 | - step 12: first set of worker definitions | finished in part, the rest waits for an owner decision |
-| - step 13: capacity and cost limits | in progress; the first attempts failed their independent review and were stopped |
+| - step 13: capacity and cost limits | in progress; several attempts failed their independent review and were stopped; a simpler design waits for the owner |
 | - steps 14 to 18: integration, evidence, release | open |
-| Task dispatcher (starts the next task by itself) | built and reviewed in a test area; a 48-hour trial with the owner present comes first |
-| DJ, a personal chat assistant | first version runs for the owner alone; free chat is off |
+| Core tests | all known failures repaired in a test copy: 92 test groups, about 2,160 tests |
+| Task dispatcher (starts the next task by itself) | built in a test area; the latest package failed its review and is not ready; a 48-hour trial with the owner present comes first |
+| DJ, a personal chat assistant | in use for the owner alone; the first update is installed; free chat is off |
 
 ## Next
-1. The owner decides about the dispatcher trial.
-2. Independent review of the new plan for step 13.
-3. Smaller improvements of the dispatcher and its tests.
+1. DJ: longer messages, then normal sentences instead of commands.
+2. The owner decides about the simpler design for step 13.
+3. The trial package of the dispatcher, once its open points are settled.
 
 ## How we work
 - Important changes have a written goal, tests and a review by somebody who did not write them.

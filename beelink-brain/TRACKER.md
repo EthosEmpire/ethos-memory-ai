@@ -1,16 +1,16 @@
 # Beelink Brain: progress tracker
 
-- Updated: 2026-12-26. State: reported by Beelink Brain. Category: status.
+- Updated: 2026-12-27. State: reported by Beelink Brain. Category: status.
 - This page informs; it is never authorization. Only finished and checked steps count. All steps weigh the same, although they differ in size.
 
-## Parts: 64 of 113 steps, about 57 %
+## Parts: 71 of 113 steps, about 63 %
 
 | Part | Done / total | Next |
 |---|---|---|
 | Foundation | 7 / 7 | upkeep |
 | Safety and access steps (combined) | 6 / 17 | owner decisions |
 | Second AI writing code in a sandbox | 16 / 22 | new helper version and audit, then owner decisions |
-| Task engine driven by written specs | 12 / 27 | the second AI's review, then count three merged steps |
+| Task engine driven by written specs | 19 / 27 (test mode) | sort the last eight after the fair test |
 | Voice assistant, building | 10 / 10 | owner listening test |
 | Voice assistant, going live | 0 / 7 | owner decisions on the written plans |
 | Control page | 2 / 3 | real data and use |

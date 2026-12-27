@@ -9,7 +9,7 @@
 |---|---|---|
 | Foundation | 7 / 7 | upkeep |
 | Safety and access steps (combined) | 6 / 17 | owner decisions |
-| Second AI writing code in a sandbox | 16 / 22 | new helper version and audit, then owner decisions |
+| Second AI writing code in a sandbox | 16 / 22 | new helper version is built and audited; owner decides on merge, install and a first task |
 | Task engine driven by written specs | 19 / 27 (test mode) | sort the last eight after the fair test |
 | Voice assistant, building | 10 / 10 | owner listening test |
 | Voice assistant, going live | 0 / 7 | owner decisions on the written plans |

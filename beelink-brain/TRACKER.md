@@ -3,7 +3,7 @@
 - Updated: 2026-12-27. State: reported by Beelink Brain. Category: status.
 - This page informs; it is never authorization. Only finished and checked steps count. All steps weigh the same, although they differ in size.
 
-## Parts: 71 of 113 steps, about 63 %
+## Parts: 72 of 113 steps, about 64 %
 
 | Part | Done / total | Next |
 |---|---|---|
@@ -16,8 +16,8 @@
 | Control page | 2 / 3 | real data and use |
 | Memory | 2 / 6 | decide what is worth building |
 | Learning | 3 / 4 | owner step |
-| Backup | 1 / 4 | watch the first weekly run |
+| Backup | 2 / 4 | first weekly run passed with a test restore; a copy elsewhere waits for the owner |
 | Chat reports and alert | 5 / 6 | owner decision |
 
 ## Current plan, seven steps: 3 finished
-1. Backups of projects: in progress. 2. A fair test of whether Brain helps: the two-command check passed; the test script is reviewed and waits for the owner's trial run; no test run yet. 3. Second-AI coding, preparation only: finished (new helper version audited, first pilot task written; installing and running wait for the owner). 4. Task engine: measurement, checking and recovery steps passed both reviews and are counted (test mode, no real run); eight steps are left. 5. Memory, control page, chat, learning: in progress; sorted, nothing to build now, owner decisions open. 6. Voice assistant and approval gate: finished (listening samples and written plans; installing waits for the owner). 7. List of what is left for the owner, with advice: finished.
+1. Backups of projects: in progress (Brain's own weekly backup passed its first run). 2. A fair test of whether Brain helps: the two-command check passed; the test script is reviewed and waits for the owner's trial run; no test run yet. 3. Second-AI coding, preparation only: finished (new helper version audited, first pilot task written; installing and running wait for the owner). 4. Task engine: measurement, checking and recovery steps passed both reviews and are counted (test mode, no real run); eight steps are left. 5. Memory, control page, chat, learning: in progress; sorted, nothing to build now, owner decisions open. 6. Voice assistant and approval gate: finished (listening samples and written plans; installing waits for the owner). 7. List of what is left for the owner, with advice: finished.

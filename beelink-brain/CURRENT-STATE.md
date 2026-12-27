@@ -6,7 +6,7 @@
 - Private work, customer projects and host details are left out.
 
 ## In one minute
-Beelink Brain is a set of rules, notes, checks and small scripts that coding assistants use on one small home server without an AI graphics card. It is not a running service. It helps assistants to plan, test, review and remember. The owner decides; the AIs prepare and check. Building progress: 71 of 113 counted steps, about 63 %, see [TRACKER.md](TRACKER.md). Every step weighs the same, so this is a rough guide.
+Beelink Brain is a set of rules, notes, checks and small scripts that coding assistants use on one small home server without an AI graphics card. It is not a running service. It helps assistants to plan, test, review and remember. The owner decides; the AIs prepare and check. Building progress: 72 of 113 counted steps, about 64 %, see [TRACKER.md](TRACKER.md). Every step weighs the same, so this is a rough guide.
 
 ```mermaid
 flowchart LR
@@ -28,7 +28,7 @@ flowchart LR
 | Offline voice assistant | built and tested offline, not installed | owner listening test |
 | Small local language model | measured; scripts were as good or better in two pilots | used only where a measurement favours it |
 | Progress reports in chat | in use; a script looks hourly for proposed safe tasks, without a model | read-only checks, notes and plans, and small routine changes within limits set by the owner |
-| Weekly self-check | since 25 December sends one short fixed message when any step fails; tested in scratch copies | watch the first real run |
+| Weekly self-check | since 25 December sends one short fixed message when any step fails; tested in scratch copies | first real run passed on 27 December |
 | Running without supervision | off | stays off until the owner decides |
 
 ## Does it help? Not proven yet

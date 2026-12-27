@@ -19,7 +19,7 @@ CUBI Brain is a private assistant system on one small computer. It plans work, r
 | DJ, a personal chat assistant | in use for the owner alone; the first update is installed; free chat is off |
 
 ## Next
-1. DJ: longer messages, then normal sentences instead of commands.
+1. DJ: honest answers in time to long messages, then normal sentences instead of commands.
 2. The owner decides about the simpler design for step 13.
 3. The trial package of the dispatcher, once its open points are settled.
 

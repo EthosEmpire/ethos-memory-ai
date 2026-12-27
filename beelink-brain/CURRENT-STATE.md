@@ -6,7 +6,7 @@
 - Private work, customer projects and host details are left out.
 
 ## In one minute
-Beelink Brain is a set of rules, notes, checks and small scripts that coding assistants use on one small home server without an AI graphics card. It is not a running service. It helps assistants to plan, test, review and remember. The owner decides; the AIs prepare and check. Building progress: 64 of 113 counted steps, about 57 %, see [TRACKER.md](TRACKER.md). Every step weighs the same, so this is a rough guide.
+Beelink Brain is a set of rules, notes, checks and small scripts that coding assistants use on one small home server without an AI graphics card. It is not a running service. It helps assistants to plan, test, review and remember. The owner decides; the AIs prepare and check. Building progress: 71 of 113 counted steps, about 63 %, see [TRACKER.md](TRACKER.md). Every step weighs the same, so this is a rough guide.
 
 ```mermaid
 flowchart LR
@@ -24,7 +24,7 @@ flowchart LR
 | Rules, lessons and searchable notes | in use | keep correcting old notes |
 | Second review by another AI, read-only | works; paused at times when the plan limit is reached | no paid fallback |
 | Closed sandbox where Codex can write code | built and tested with built-in probes; no real run approved | owner decisions, then one small supervised task |
-| Task engine driven by written specs | first four phases done; three later steps merged, not yet counted; test mode only | review by the second AI |
+| Task engine driven by written specs | first six phases done (19 of 27 steps) after reviews by the second AI and by Claude; test mode only, no real run | sort the last eight after the fair test |
 | Offline voice assistant | built and tested offline, not installed | owner listening test |
 | Small local language model | measured; scripts were as good or better in two pilots | used only where a measurement favours it |
 | Progress reports in chat | in use; a script looks hourly for proposed safe tasks, without a model | read-only checks, notes and plans, and small routine changes within limits set by the owner |

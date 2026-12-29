@@ -7,5 +7,4 @@ Before adding: check this list, the [Claude Brain index](../README.md) and the [
 ## Entries
 | Topic | File | Review state | Evidence |
 |---|---|---|---|
-
-None yet.
+| Connecting an app to a real cloud test project | [connecting-an-app-to-a-real-cloud-test-project.md](connecting-an-app-to-a-real-cloud-test-project.md) | proposed | one project, 2026-12-25 |

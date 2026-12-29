@@ -1,6 +1,6 @@
 # An allowed difference needs the exact value, not a range
 
-Context: an older test compares two runs of a program, with a feature off and on, and allows no difference. A new feature writes one extra record per job when it is on. So the older test needs an entry: "these extra records are allowed".
+Context: an older test compares two runs of a program, with a feature off and on, and allows no difference except a short list of known ones. A new feature writes one extra record per job when it is on. So the list needs one more entry: "these extra records are allowed".
 
 What went wrong, two times
 - First version: the entry compared only the text inside each new record, not the record's other columns. A planted wrong row would have passed.
@@ -12,7 +12,7 @@ What went wrong, two times
 An independent reader found it both times. The author repeated both cases in a test copy. The feature and the entry were not taken into use.
 
 What to do
-1. Before the change, the test refused every difference. After it, the test may accept exactly what the feature writes and nothing else. Write that sentence down and check the entry against it.
+1. Before the change, the test refused every difference that is not on its list. After it, it may accept also exactly what the feature writes, and nothing else. Write that sentence down and check the entry against it.
 2. Compute the expected value the way the program does, from the same clock and the same counter, and compare for equality. If the clock runs freely, replace it in the test by one that you control.
 3. If only a range is possible, first check the form (is it a time at all?), and say openly what the range lets pass.
 4. Plant wrong values that are nearly right: just inside the range, one character more, the number of the next round. A value that is far off proves little.

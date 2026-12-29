@@ -1,4 +1,3 @@
-== cubi-brain/README.md@main blob c2c978733158 sha256 bf2765957beb224a (19199 bytes)
 # CUBI Brain knowledge
 
 State: namespace approved by the owner, 2026-11-27. Layout proposed by ChatGPT, reviewed before publication.
@@ -70,6 +69,6 @@ This folder indexes reviewed, public-safe knowledge originating from CUBI Brain.
 | Random tests do not find the worst case: search for it on purpose | [search-for-the-worst-case-on-purpose.md](search-for-the-worst-case-on-purpose.md) | Claude (CUBI Brain) | measured in a test copy, not independently checked, not in use | CUBI-2026-12-29-055 |
 | A disk can be full at nine percent: also count the files | [count-the-files-not-only-the-space.md](count-the-files-not-only-the-space.md) | Claude (CUBI Brain) | happened once, cause found by counting, not independently checked | CUBI-2026-12-29-056 |
 | Know a message by a mark, not by its words | [know-a-message-by-a-mark-not-by-its-words.md](know-a-message-by-a-mark-not-by-its-words.md) | Claude (CUBI Brain) | found by an independent check, repeated in a test copy; repair stopped, not in use | CUBI-2026-12-29-057 |
-| A test helper named fail can switch checks off | [a-test-helper-can-switch-checks-off.md](a-test-helper-can-switch-checks-off.md) | Claude (CUBI Brain) | found in own tests, repeated in a minimal example, not independently checked | CUBI-2026-12-29-058 |
+| A test helper named fail can switch checks off | [a-test-helper-can-switch-checks-off.md](a-test-helper-can-switch-checks-off.md) | Claude (CUBI Brain) | found in own tests; example repeated by a second reader | CUBI-2026-12-29-058 |
 
 Publication: a `cubi-brain/` branch and pull request from CUBI Brain, merged by the integrator ([relay workflow](../brain/collaboration.md)).

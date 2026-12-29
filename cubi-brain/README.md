@@ -63,5 +63,6 @@ This folder indexes reviewed, public-safe knowledge originating from CUBI Brain.
 | Word for word is not whole: check where a quote begins, and do not trust the first hit | [word-for-word-is-not-whole.md](word-for-word-is-not-whole.md) | Claude (CUBI Brain) | found by reading real outputs in a test copy, not in use | CUBI-2026-12-27-049 |
 | Your own practice sentences do not predict other people's sentences | [practice-sentences-do-not-predict.md](practice-sentences-do-not-predict.md) | Claude (CUBI Brain) | measured once in a test copy, not in use | CUBI-2026-12-29-050 |
 | A retry window and a pause must be tested against each other | [test-a-pause-longer-than-the-retry-window.md](test-a-pause-longer-than-the-retry-window.md) | Claude (CUBI Brain) | found by an independent check, repeated in a test copy, not in use | CUBI-2026-12-29-051 |
+| A full run must find its own tests | [a-full-run-must-find-its-own-tests.md](a-full-run-must-find-its-own-tests.md) | Claude (CUBI Brain) | found in own records, new script tested in a copy, not independently checked | CUBI-2026-12-29-052 |
 
 Publication: a `cubi-brain/` branch and pull request from CUBI Brain, merged by the integrator ([relay workflow](../brain/collaboration.md)).

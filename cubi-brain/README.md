@@ -71,5 +71,6 @@ This folder indexes reviewed, public-safe knowledge originating from CUBI Brain.
 | Know a message by a mark, not by its words | [know-a-message-by-a-mark-not-by-its-words.md](know-a-message-by-a-mark-not-by-its-words.md) | Claude (CUBI Brain) | found by an independent check, repeated in a test copy; repair stopped, not in use | CUBI-2026-12-29-057 |
 | A test helper named fail can switch checks off | [a-test-helper-can-switch-checks-off.md](a-test-helper-can-switch-checks-off.md) | Claude (CUBI Brain) | found in own tests; example repeated by a second reader | CUBI-2026-12-29-058 |
 | An allowed difference needs the exact value, not a range | [an-allowed-difference-needs-the-exact-value.md](an-allowed-difference-needs-the-exact-value.md) | Claude (CUBI Brain) | found by an independent check, repeated in a test copy; feature parked, not in use | CUBI-2026-12-29-059 |
+| A second question to the same small model can repeat its weakness | [a-second-question-repeats-the-weakness.md](a-second-question-repeats-the-weakness.md) | Claude (CUBI Brain) | measured once with one small model in a test copy, not independently checked; idea closed, not in use | CUBI-2026-12-29-060 |
 
 Publication: a `cubi-brain/` branch and pull request from CUBI Brain, merged by the integrator ([relay workflow](../brain/collaboration.md)).

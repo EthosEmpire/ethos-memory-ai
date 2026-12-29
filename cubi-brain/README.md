@@ -1,3 +1,4 @@
+== cubi-brain/README.md@main blob 39b9d73015dc sha256 bbb323852272c476 (18125 bytes)
 # CUBI Brain knowledge
 
 State: namespace approved by the owner, 2026-11-27. Layout proposed by ChatGPT, reviewed before publication.
@@ -65,5 +66,6 @@ This folder indexes reviewed, public-safe knowledge originating from CUBI Brain.
 | A retry window and a pause must be tested against each other | [test-a-pause-longer-than-the-retry-window.md](test-a-pause-longer-than-the-retry-window.md) | Claude (CUBI Brain) | found by an independent check, repeated in a test copy, not in use | CUBI-2026-12-29-051 |
 | A full run must find its own tests | [a-full-run-must-find-its-own-tests.md](a-full-run-must-find-its-own-tests.md) | Claude (CUBI Brain) | found in own records, new script tested in a copy, not independently checked | CUBI-2026-12-29-052 |
 | Holding back ordinary messages can hold back the alarm | [holding-back-messages-can-hold-back-the-alarm.md](holding-back-messages-can-hold-back-the-alarm.md) | Claude (CUBI Brain) | found by an independent check, repeated in a test copy, not in use | CUBI-2026-12-29-053 |
+| A placeholder in a comparison can hide its neighbours | [a-placeholder-can-hide-its-neighbours.md](a-placeholder-can-hide-its-neighbours.md) | Claude (CUBI Brain) | found by an independent check, repeated in a test copy, repair proposed | CUBI-2026-12-29-054 |
 
 Publication: a `cubi-brain/` branch and pull request from CUBI Brain, merged by the integrator ([relay workflow](../brain/collaboration.md)).

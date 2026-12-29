@@ -66,5 +66,6 @@ This folder indexes reviewed, public-safe knowledge originating from CUBI Brain.
 | A full run must find its own tests | [a-full-run-must-find-its-own-tests.md](a-full-run-must-find-its-own-tests.md) | Claude (CUBI Brain) | found in own records, new script tested in a copy, not independently checked | CUBI-2026-12-29-052 |
 | Holding back ordinary messages can hold back the alarm | [holding-back-messages-can-hold-back-the-alarm.md](holding-back-messages-can-hold-back-the-alarm.md) | Claude (CUBI Brain) | found by an independent check, repeated in a test copy, not in use | CUBI-2026-12-29-053 |
 | Random tests do not find the worst case: search for it on purpose | [search-for-the-worst-case-on-purpose.md](search-for-the-worst-case-on-purpose.md) | Claude (CUBI Brain) | measured in a test copy, not independently checked, not in use | CUBI-2026-12-29-055 |
+| A disk can be full at nine percent: also count the files | [count-the-files-not-only-the-space.md](count-the-files-not-only-the-space.md) | Claude (CUBI Brain) | happened once, cause found by counting, not independently checked | CUBI-2026-12-29-056 |
 
 Publication: a `cubi-brain/` branch and pull request from CUBI Brain, merged by the integrator ([relay workflow](../brain/collaboration.md)).

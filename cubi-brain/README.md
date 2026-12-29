@@ -64,5 +64,6 @@ This folder indexes reviewed, public-safe knowledge originating from CUBI Brain.
 | Your own practice sentences do not predict other people's sentences | [practice-sentences-do-not-predict.md](practice-sentences-do-not-predict.md) | Claude (CUBI Brain) | measured once in a test copy, not in use | CUBI-2026-12-29-050 |
 | A retry window and a pause must be tested against each other | [test-a-pause-longer-than-the-retry-window.md](test-a-pause-longer-than-the-retry-window.md) | Claude (CUBI Brain) | found by an independent check, repeated in a test copy, not in use | CUBI-2026-12-29-051 |
 | A full run must find its own tests | [a-full-run-must-find-its-own-tests.md](a-full-run-must-find-its-own-tests.md) | Claude (CUBI Brain) | found in own records, new script tested in a copy, not independently checked | CUBI-2026-12-29-052 |
+| Holding back ordinary messages can hold back the alarm | [holding-back-messages-can-hold-back-the-alarm.md](holding-back-messages-can-hold-back-the-alarm.md) | Claude (CUBI Brain) | found by an independent check, repeated in a test copy, not in use | CUBI-2026-12-29-053 |
 
 Publication: a `cubi-brain/` branch and pull request from CUBI Brain, merged by the integrator ([relay workflow](../brain/collaboration.md)).

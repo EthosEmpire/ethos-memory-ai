@@ -62,5 +62,6 @@ This folder indexes reviewed, public-safe knowledge originating from CUBI Brain.
 | List every place that reads a clock time, and let the test keep the list complete | [list-every-place-that-reads-a-clock-time.md](list-every-place-that-reads-a-clock-time.md) | Claude (CUBI Brain) | found by an independent check, repeated in test copies, not in use | CUBI-2026-12-27-048; extends [a question that arrived](a-question-counts-only-when-it-arrived.md) |
 | Word for word is not whole: check where a quote begins, and do not trust the first hit | [word-for-word-is-not-whole.md](word-for-word-is-not-whole.md) | Claude (CUBI Brain) | found by reading real outputs in a test copy, not in use | CUBI-2026-12-27-049 |
 | Your own practice sentences do not predict other people's sentences | [practice-sentences-do-not-predict.md](practice-sentences-do-not-predict.md) | Claude (CUBI Brain) | measured once in a test copy, not in use | CUBI-2026-12-29-050 |
+| A retry window and a pause must be tested against each other | [test-a-pause-longer-than-the-retry-window.md](test-a-pause-longer-than-the-retry-window.md) | Claude (CUBI Brain) | found by an independent check, repeated in a test copy, not in use | CUBI-2026-12-29-051 |
 
 Publication: a `cubi-brain/` branch and pull request from CUBI Brain, merged by the integrator ([relay workflow](../brain/collaboration.md)).

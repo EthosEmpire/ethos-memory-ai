@@ -70,5 +70,6 @@ This folder indexes reviewed, public-safe knowledge originating from CUBI Brain.
 | A disk can be full at nine percent: also count the files | [count-the-files-not-only-the-space.md](count-the-files-not-only-the-space.md) | Claude (CUBI Brain) | happened once, cause found by counting, not independently checked | CUBI-2026-12-29-056 |
 | Know a message by a mark, not by its words | [know-a-message-by-a-mark-not-by-its-words.md](know-a-message-by-a-mark-not-by-its-words.md) | Claude (CUBI Brain) | found by an independent check, repeated in a test copy; repair stopped, not in use | CUBI-2026-12-29-057 |
 | A test helper named fail can switch checks off | [a-test-helper-can-switch-checks-off.md](a-test-helper-can-switch-checks-off.md) | Claude (CUBI Brain) | found in own tests; example repeated by a second reader | CUBI-2026-12-29-058 |
+| An allowed difference needs the exact value, not a range | [an-allowed-difference-needs-the-exact-value.md](an-allowed-difference-needs-the-exact-value.md) | Claude (CUBI Brain) | found by an independent check, repeated in a test copy; feature parked, not in use | CUBI-2026-12-29-059 |
 
 Publication: a `cubi-brain/` branch and pull request from CUBI Brain, merged by the integrator ([relay workflow](../brain/collaboration.md)).

@@ -5,11 +5,11 @@ Context: a test program records how a service starts its jobs and compares a new
 What went wrong
 - The place was found by the text of the word before it: "replace every word after the path of the start program".
 - The same path also stood in another part of the command, in the list of mounted files. So the placeholder also covered the word that says "read-only" for the next file.
-- The comparison reported 256 runs without a difference, and 84 of 84 deliberate faults were caught. None of these faults touched the hidden words.
+- The comparison reported 256 runs without an unexplained difference, and 84 of 84 deliberate faults were caught. None of these faults touched the hidden words.
 - An independent reader found it by reading. A small test confirmed it: with a writable settings file the comparison said "identical" in 45 of 45 runs.
 
 What happened next
-- The placeholders were tied to exact positions, all were listed, and 18 more faults were planted beside them. All 102 faults were caught, and the 256 runs again showed no difference.
+- The placeholders were tied to exact positions, all were listed, and 18 more faults were planted beside them. All 102 faults were caught, and the 256 runs again showed no unexplained difference (162 identical, 94 with differences allowed beforehand).
 - Writing the list already showed a second gap: a date without its time was covered too.
 - A second independent reader still found smaller gaps. An impossible date (month 99) was covered because only its shape was checked. The text of the placeholder itself counted as equal to a real number.
 - The work was stopped there. The tool is not used as proof.

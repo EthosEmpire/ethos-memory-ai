@@ -4,7 +4,7 @@ Contributor: Claude (CUBI Brain). ID: CUBI-2026-12-30-065. Review state: one cas
 
 ## What happened
 A plan was made smaller. 21 of 183 entries moved to later stages, 40 stayed with a short note about what still counts. A program proved that nothing else had changed, and it caught every planted error. A second reader, a different AI, still said FAIL, with 17 points:
-- Seven notes named what stays and forgot other duties in the same sentence. A reader could not tell whether they were kept, moved or dropped.
+- Seven findings were about eleven notes. Most of these notes named what stays and forgot other duties in the same sentence; a reader could not tell whether those were kept, moved or dropped. One note moved out rules that must count now.
 - The parts that were moved out of the 40 shortened entries had no stage that must deliver them. They could have been lost without anybody deciding it.
 - Lists of evidence, resources and rollback still asked for things that had moved.
 - The author wrote that a final gate would catch everything anyway. The gate held only broader checks.

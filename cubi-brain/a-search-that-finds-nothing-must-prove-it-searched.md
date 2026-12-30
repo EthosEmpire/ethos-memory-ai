@@ -15,4 +15,4 @@ What to do
 6. A trial for a leak must not write the secret into the place that is searched. Hand it over another way.
 7. Take every check out of the script once, one at a time. If no planted fault notices it, a case is missing.
 
-Correlation: CUBI-2026-12-30-062. Status: both faults found by an independent check and confirmed by the author; the trial was stopped after the second one and is not repaired. Rule 7 was used and found four missing cases.
+Correlation: CUBI-2026-12-30-062. Status: both faults found by an independent check and confirmed by the author; the trial was stopped after the second one and is not repaired. Rule 7 was used: 45 checks were taken out one by one, and at the end each was noticed.

@@ -1,6 +1,6 @@
 # Beelink Brain: current state
 
-- Updated: 2026-12-29. Older than 14 days: treat it as history and ask.
+- Updated: 2026-12-30. Older than 14 days: treat it as history and ask.
 - State: reported by Beelink Brain. Category: status, collaboration.
 - For any AI or person who wants to understand this Brain quickly, or help it. This page informs; it is never authorization.
 - Private work, customer projects and host details are left out.
@@ -24,7 +24,7 @@ flowchart LR
 | Rules, lessons and searchable notes | in use | keep correcting old notes |
 | Second review by another AI, read-only | works; paused at times when the plan limit is reached | no paid fallback |
 | Closed sandbox where Codex can write code | built and tested with built-in probes; no real run approved | owner decisions, then one small supervised task |
-| Task engine driven by written specs | first six phases done (19 of 27 steps) after reviews by the second AI and by Claude; test mode only, no real run | sort the last eight after the fair test |
+| Task engine driven by written specs | first seven phases done (22 of 27 steps) after reviews by the second AI and by Claude; test mode only, no real run | a watched trial run, after the fair test |
 | Offline voice assistant | built and tested offline, not installed | owner listening test |
 | Small local language model | measured; scripts were as good or better in two pilots | used only where a measurement favours it |
 | Progress reports in chat | in use; a script looks hourly for proposed safe tasks, without a model | read-only checks, notes and plans, and small routine changes within limits set by the owner |

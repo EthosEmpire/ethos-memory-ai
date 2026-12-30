@@ -6,7 +6,7 @@ What went wrong
 - The list had 280 messages, among them clear search requests. The result was 0 differences.
 - Then a deliberate fault was put in: the switch was ignored, so the search was always on. The comparison still found 0 differences.
 - The reason: all search requests stood after a message about a danger. After such a message the program does not search for a while, switch or no switch. So no message in the list could have started the search.
-- Two requests and a link were moved to an earlier place in the list. The same fault was then noticed.
+- Two requests and a link were added at an earlier place in the list. The same fault was then noticed.
 
 Another test of the project did notice this fault, so nothing wrong was in use. But the comparison had been counted as proof for something it could not show.
 

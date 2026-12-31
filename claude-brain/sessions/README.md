@@ -4,6 +4,7 @@ One line per chat session that produced or changed an entry. Public-safe: date, 
 
 | Date | Topic (generic) | Entry added or changed |
 |---|---|---|
+| 2026-12-31 | an approvals file so an owner is asked once, not every time | [approvals file](../general/approvals-file.md) |
 | 2026-12-25 | guiding an owner through server security, backup and agent steps | [guiding an owner](../general/guiding-an-owner-through-server-steps.md) |
 | 2026-12-24 | labels and rules for a report channel shared by several assistants | [shared report channel](../general/shared-report-channel-for-several-assistants.md) |
 | 2026-12-10 | added a task-to-file map and a short entry file for assistants | [START-HERE](../../START-HERE.md), [AGENTS](../../AGENTS.md) |

@@ -8,7 +8,7 @@ Related: [delegated build autonomy](../../aurava-brain/delegated-build-autonomy.
 An owner runs several projects, each with its own coding assistant. The assistants ask for the same kind of yes again and again, or redo finished work, because no session knows what was approved or done before.
 
 ## Practice
-1. **One file per project, `APPROVALS.md`,** in the project's private workspace. Never in a public repository, this one included.
+1. **One file per project, `APPROVALS.md`,** in the project's private workspace. Never in a public repository, this one included. If the project's code repository is public, keep the file outside that folder: a committed file goes out with the next push.
 2. **Three parts, kept apart:**
    - *Always OK:* narrow rules the owner gave for repeating work.
    - *Approved once:* the owner's exact line, the date, and what it covered. It counts for that work only.

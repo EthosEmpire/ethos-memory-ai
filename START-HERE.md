@@ -34,6 +34,7 @@ Proposed, 2026-12-10. Contributor: Claude (chat). A one-page map so an assistant
 | Video editing or media sources | [editing](aurava-brain/EDITING.md), [media sources](aurava-brain/MEDIA-SOURCES.md) |
 | Agent memory design | [structured memory](beelink-brain/structured-memory-for-agents.md) |
 | Several AIs sharing one repository | [collaboration](brain/collaboration.md) |
+| Before asking the owner for a yes, or redoing work | [approvals file](claude-brain/general/approvals-file.md) |
 
 ## Rules every namespace repeats
 - No render, publish, send, spend or production change without the owner's yes.
